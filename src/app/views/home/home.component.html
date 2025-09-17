@@ -1,0 +1,47 @@
+<!-- Navbar fixe avec ombre active -->
+<nav class="navbar" [class.scrolled]="navbarScrolled">
+  <div class="navbar-container">
+
+    <!-- Logo avec image -->
+    <a routerLink="/" class="logo" aria-label="Accueil Flowia">
+      <img 
+        src="../../../assets/img/logo-flowia.png" 
+        alt="Logo Flowia" 
+        class="logo-img" 
+      />
+      <span class="logo-text"></span>
+    </a>
+
+    <!-- Liens de navigation -->
+    <ul class="nav-links" role="menubar">
+      <li role="none">
+        <a role="menuitem" routerLink="/" tabindex="0">Home</a>
+      </li>
+      <li role="none">
+        <a role="menuitem" routerLink="/dashboard" tabindex="0">Dashboard</a>
+      </li>
+      <li role="none">
+  <a 
+    class="login-btn" 
+    routerLink="/register" 
+    aria-label="Se connecter à Flowia">
+    SignUp
+  </a>
+</li>
+
+    </ul>
+  </div>
+</nav>
+
+<!-- Bannière Hero avec image en background -->
+<section class="banner" aria-labelledby="banner-title" aria-describedby="banner-desc">
+  <div class="banner-overlay">
+    <h1 id="banner-title" class="title">Bienvenue sur <span>Flowia</span></h1>
+    <p id="banner-desc" class="subtitle">La solution intelligente pour gérer vos projets efficacement</p>
+    <a routerLink="/login" class="login-btn">Se connecter</a>
+
+  </div>
+</section>
+
+
+

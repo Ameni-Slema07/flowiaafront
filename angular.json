@@ -90,12 +90,17 @@
               }
             ],
             "styles": [
+              "node_modules/bootstrap/dist/css/bootstrap.min.css",
               "src/styles.css"
             ],
-            "scripts": []
+            "scripts": [ "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"]
+
           }
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "94263c6c-ab51-48f3-b98b-60489c091616"
   }
 }
