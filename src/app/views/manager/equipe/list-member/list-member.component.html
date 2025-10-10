@@ -1,0 +1,130 @@
+<div class="dashboard-container">
+  <!-- Sidebar -->
+  <app-sidebar-manager [class.closed]="!isSidebarOpen"></app-sidebar-manager>
+
+  <div class="main-wrapper" [class.sidebar-open]="isSidebarOpen" [class.sidebar-closed]="!isSidebarOpen">
+    <!-- Navbar -->
+    <app-navbar-manager (menuToggle)="toggleSidebar()" [title]="'Gestion des Membres'"></app-navbar-manager>
+
+    <main class="main-content" [class.full-width]="!isSidebarOpen">
+      <div class="members-container">
+        <h2>👥 Gestion des Membres</h2>
+
+        <!-- Filtres + Ajouter membre -->
+        <div class="filters-container">
+          <div class="filters">
+            <select [(ngModel)]="filterRole" (change)="applyFilters()">
+              <option value="">Tous les rôles</option>
+              <option value="Manager">Manager</option>
+              <option value="Membre">Membre</option>
+            </select>
+            <select [(ngModel)]="filterStatus" (change)="applyFilters()">
+              <option value="">Tous les statuts</option>
+              <option value="Actif">Actif</option>
+              <option value="Inactif">Inactif</option>
+              <option value="En congé">En congé</option>
+            </select>
+          </div>
+          <button class="add-member-btn" (click)="openEditModal({id:0,name:'',email:'',role:'Membre',status:'Actif'})">
+            ➕ Ajouter un membre
+          </button>
+        </div>
+
+        <!-- Tableau -->
+        <div class="task-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Nom</th>
+                <th>Email</th>
+                <th>Rôle</th>
+                <th>Équipe</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let member of members">
+                <td>{{ member.name }}</td>
+                <td>{{ member.email }}</td>
+                <td>{{ member.role }}</td>
+                <td>{{ member.team || '—' }}</td>
+                <td>
+                  <span class="status-badge" [ngClass]="member.status?.replace(' ', '-')">
+                    {{ member.status }}
+                  </span>
+                </td>
+                <td class="actions">
+                  <button class="icon-btn edit" (click)="openEditModal(member)">
+                    <span class="material-icons">edit</span>
+                  </button>
+                  <button class="icon-btn delete" (click)="confirmDelete(member.id!)">
+                    <span class="material-icons">delete</span>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Modal Ajouter / Modifier -->
+        <div class="modal" [class.show]="showEditModal">
+          <div class="modal-content" *ngIf="selectedMember">
+            <h3>{{ selectedMember.id ? 'Modifier le membre' : 'Ajouter un membre' }}</h3>
+            <form (ngSubmit)="selectedMember.id ? updateMember() : addMember()">
+              <div class="form-group">
+                <label for="name">Nom</label>
+                <input id="name" type="text" [(ngModel)]="selectedMember.name" name="name" required>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input id="email" type="email" [(ngModel)]="selectedMember.email" name="email" required>
+              </div>
+
+              <div class="form-group">
+                <label for="role">Rôle</label>
+                <select id="role" [(ngModel)]="selectedMember.role" name="role" required>
+                  <option value="Manager">Manager</option>
+                  <option value="Membre">Membre</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="team">Équipe</label>
+                <input id="team" type="text" [(ngModel)]="selectedMember.team" name="team">
+              </div>
+
+              <div class="form-group">
+                <label for="status">Statut</label>
+                <select id="status" [(ngModel)]="selectedMember.status" name="status" required>
+                  <option value="Actif">Actif</option>
+                  <option value="Inactif">Inactif</option>
+                  <option value="En congé">En congé</option>
+                </select>
+              </div>
+
+              <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" (click)="closeEditModal()">Annuler</button>
+                <button type="submit" class="add-member-btn">{{ selectedMember.id ? 'Modifier' : 'Ajouter' }}</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Modal Suppression -->
+        <div class="modal" [class.show]="showDeleteModal">
+          <div class="modal-content">
+            <h3>Confirmer la suppression</h3>
+            <p>Êtes-vous sûr de vouloir supprimer ce membre ?</p>
+            <div class="modal-actions">
+              <button class="btn btn-secondary" (click)="closeDeleteModal()">Annuler</button>
+              <button class="btn btn-danger" (click)="deleteConfirmed()">Supprimer</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</div>

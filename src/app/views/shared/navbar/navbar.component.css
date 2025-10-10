@@ -1,0 +1,90 @@
+/* === Navbar === */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 250px; /* largeur sidebar ouverte par défaut */
+  height: 60px;
+  width: calc(100% - 250px);
+  background: #ffffffd4;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  z-index: 1000;
+  transition: left 0.3s ease, width 0.3s ease;
+}
+
+/* Navbar lorsque le sidebar est fermé */
+.sidebar-closed + .navbar,
+.navbar.sidebar-closed {
+  left: 60px;
+  width: calc(100% - 60px);
+}
+
+/* Sections du navbar */
+.navbar-left,
+.navbar-right {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-left {
+  justify-content: flex-start;
+  gap: 10px; /* espace entre le bouton et le titre */
+}
+
+.navbar-right {
+  justify-content: flex-end;
+  gap: 15px; /* espace entre les icônes */
+}
+
+/* Bouton menu */
+.menu-toggle {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* Boutons icônes */
+.icon-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+
+.profile-menu-container {
+  position: relative;
+}
+
+.profile-menu {
+  position: absolute;
+  top: 40px; /* sous le bouton */
+  right: 0;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  width: 150px;
+  z-index: 1002;
+}
+
+.profile-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 10px 0;
+}
+
+.profile-menu li {
+  padding: 10px 15px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #333;
+}
+
+.profile-menu li:hover {
+  background-color: #f0f0f0;
+}

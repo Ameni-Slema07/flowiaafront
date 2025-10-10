@@ -1,0 +1,94 @@
+<div class="dashboard-container">
+  <!-- Sidebar -->
+  <app-sidebar [class.closed]="!isSidebarOpen"></app-sidebar>
+
+  <!-- Wrapper principal -->
+  <div class="main-wrapper" [class.sidebar-open]="isSidebarOpen" [class.sidebar-closed]="!isSidebarOpen">
+
+    <!-- Navbar -->
+    <app-navbar 
+      (menuToggle)="toggleSidebar()"     
+      [isSidebarOpen]="isSidebarOpen"
+      [title]="'Dashboard Admin'">
+    </app-navbar>
+
+    <!-- Contenu principal -->
+    <main class="main-content" [class.full-width]="!isSidebarOpen">
+
+      <!-- Header -->
+      <div class="header mb-4">
+        <div class="left-section">
+          <h3>Projets</h3>
+          <span class="path">Dashboard / Projets / Liste</span>
+        </div>
+        <div class="right-section">
+          <span class="date-range">{{ today | date:'longDate' }}</span>
+          <i class="calendar-icon">📅</i>
+        </div>
+      </div>
+
+      <!-- Card liste projets -->
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5>Liste des projets</h5>
+          <button class="btn btn-primary" [routerLink]="['/projet/add']">
+            Ajouter un projet
+          </button>
+        </div>
+
+        <div class="card-body">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Description</th>
+                <th>Client</th>
+                <th>Chef de projet</th>
+                <th>Statut</th>
+                <th>Date début</th>
+                <th>Date fin</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let project of projects">
+                <td>{{ project.id }}</td>
+                <td>{{ project.nom }}</td>
+                <td>{{ project.description }}</td>
+                <td>{{ project.client }}</td>
+                <td>{{ project.chefProjet }}</td>
+                <td>
+                  <span class="badge"
+                        [ngClass]="{
+                          'bg-success': project.statut === 'Terminé',
+                          'bg-warning': project.statut === 'En cours',
+                          'bg-secondary': project.statut === 'En attente'
+                        }">
+                    {{ project.statut }}
+                  </span>
+                </td>
+                <td>{{ project.dateDebut | date:'shortDate' }}</td>
+                <td>{{ project.dateFin | date:'shortDate' }}</td>
+                <td>
+                  <button class="btn btn-sm btn-info me-2" [routerLink]="['/projet/edit', project.id]">
+                    Edit
+                  </button>
+                  <button class="btn btn-sm btn-danger" (click)="deleteProject(project.id)">
+                    Supprimer
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Message si aucun projet -->
+              <tr *ngIf="projects.length === 0">
+                <td colspan="9" class="text-center">Aucun projet disponible</td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

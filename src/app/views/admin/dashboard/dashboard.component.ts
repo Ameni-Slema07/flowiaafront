@@ -1,76 +1,170 @@
-import { Component, AfterViewInit } from '@angular/core';
-import { CommonModule } from '@angular/common'; // pour *ngFor et *ngIf
-import { RouterModule } from '@angular/router'; // pour routerLink
-import Chart from 'chart.js/auto';
+import { Component, AfterViewInit, Inject, PLATFORM_ID, ViewChild, ElementRef } from '@angular/core';
+import { isPlatformBrowser, CommonModule } from '@angular/common';
+import { NavbarComponent } from '../../shared/navbar/navbar.component';
+import { SidebarComponent } from '../../shared/sidebar/sidebar.component';
+import { Chart, registerables } from 'chart.js';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-dashboard',
-  standalone: true, // si tu veux qu'il soit standalone
-  imports: [CommonModule, RouterModule], // <-- IMPORTANT
+  standalone: true,
+  imports: [CommonModule, NavbarComponent, SidebarComponent, RouterModule],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.css']
 })
 export class DashboardComponent implements AfterViewInit {
-  menus = [
-    { title: 'Dashboard', link: '/dashboard', icon: 'fas fa-tachometer-alt' },
-    { title: 'Users', id: 'usersSubMenu', icon: 'fas fa-users', submenu: [
-        { title: 'Liste des utilisateurs', link: '/users/list' },
-        { title: 'Ajouter utilisateur', link: '/users/add' }
-      ]
-    },
-    { title: 'Projects', id: 'projectsSubMenu', icon: 'fas fa-folder-open', submenu: [
-        { title: 'Liste des projets', link: '/projects/list' },
-        { title: 'Ajouter projet', link: '/projects/add' }
-      ]
-    },
-    { title: 'Tasks', id: 'tasksSubMenu', icon: 'fas fa-tasks', submenu: [
-        { title: 'Toutes les tâches', link: '/tasks/all' },
-        { title: 'Ajouter tâche', link: '/tasks/add' }
-      ]
-    },
-  ];
 
-  cardsSummary = [
-    { label: 'Total Projects', value: 24, bgClass: 'bg-gradient-primary' },
-    { label: 'Total Tasks', value: 135, bgClass: 'bg-gradient-success' },
-    { label: 'Total Users', value: 52, bgClass: 'bg-gradient-warning text-dark' },
-    { label: 'Projects Overdue', value: 7, bgClass: 'bg-gradient-danger' },
-  ];
 
-  charts = [
-    { title: 'Projects per Month', id: 'projectsChart', type: 'line', data: [12, 19, 3, 5, 2, 3] },
-    { title: 'Task Evolution', id: 'tasksChart', type: 'bar', data: [5, 15, 10, 20, 8, 12] },
-  ];
 
-  tables = [
-    {
-      title: 'Projects Overview',
-      headers: ['Project', 'Status', 'Progress'],
-      rows: [
-        ['Website Redesign', 'In Progress', '80%'],
-        ['Mobile App', 'Completed', '100%'],
-      ]
-    },
-    {
-      title: 'Tasks Overview',
-      headers: ['Task', 'Status', 'Due Date'],
-      rows: [
-        ['Design Mockups', 'Completed', 'Apr 20, 2024'],
-        ['Content Creation', 'In Progress', 'May 10, 2024'],
-      ]
+
+
+  isSidebarOpen = true;
+
+  constructor(@Inject(PLATFORM_ID) private platformId: Object  ) {
+    if (isPlatformBrowser(this.platformId)) {
+      Chart.register(...registerables); // Enregistre Chart.js côté navigateur
     }
-  ];
+  }
+
+  toggleSidebar() {
+    this.isSidebarOpen = !this.isSidebarOpen;
+  }
+
+  // Références aux canvas pour les charts
+  @ViewChild('projectsChart') projectsChartRef!: ElementRef<HTMLCanvasElement>;
+  @ViewChild('tasksChart') tasksChartRef!: ElementRef<HTMLCanvasElement>;
+  @ViewChild('usersChart') usersChartRef!: ElementRef<HTMLCanvasElement>;
+  @ViewChild('overdueChart') overdueChartRef!: ElementRef<HTMLCanvasElement>;
+  @ViewChild('projectStatsChart') projectStatsChartRef!: ElementRef<HTMLCanvasElement>;
 
   ngAfterViewInit(): void {
-    this.charts.forEach(chart => {
-      new Chart(chart.id, {
-        type: chart.type as any,
-        data: {
-          labels: ['Jan','Feb','Mar','Apr','May','Jun'],
-          datasets: [{ label: chart.title, data: chart.data, backgroundColor: '#5c7cfa' }]
-        },
-        options: { responsive: true, maintainAspectRatio: false }
-      });
+    if (!isPlatformBrowser(this.platformId)) return;
+    this.createCharts();
+  }
+
+  private createCharts(): void {
+    this.createProjectsChart();
+    this.createTasksChart();
+    this.createUsersChart();
+    this.createOverdueChart();
+    this.createProjectStatsChart();
+  }
+
+  private createProjectsChart(): void {
+    new Chart(this.projectsChartRef.nativeElement, {
+      type: 'bar',
+      data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [{
+          label: 'Projects',
+          data: [2, 5, 3, 6, 4, 4],
+          backgroundColor: '#3b82f6',
+          borderRadius: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false, // important pour afficher correctement
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+      }
     });
   }
+
+  private createTasksChart(): void {
+    new Chart(this.tasksChartRef.nativeElement, {
+      type: 'line',
+      data: {
+        labels: ['Jan','Feb','Mar','Apr','May','Jun'],
+        datasets: [{
+          label: 'Tasks',
+          data: [20, 35, 50, 60, 80, 135],
+          borderColor: '#10b981',
+          backgroundColor: 'rgba(16,185,129,0.1)',
+          fill: true,
+          tension: 0.4,
+          pointRadius: 4,
+          pointHoverRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+  }
+
+  private createUsersChart(): void {
+    new Chart(this.usersChartRef.nativeElement, {
+      type: 'line',
+      data: {
+        labels: ['Jan','Feb','Mar','Apr','May','Jun'],
+        datasets: [{
+          label: 'Users',
+          data: [5, 10, 18, 28, 40, 52],
+          borderColor: '#f59e0b',
+          backgroundColor: 'rgba(245,158,11,0.2)',
+          fill: true,
+          tension: 0.4,
+          pointRadius: 4,
+          pointHoverRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+  }
+
+  private createOverdueChart(): void {
+    new Chart(this.overdueChartRef.nativeElement, {
+      type: 'doughnut',
+      data: {
+        labels: ['Overdue', 'On Time'],
+        datasets: [{
+          data: [7, 17],
+          backgroundColor: ['#ef4444', '#10b981']
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '70%',
+        plugins: {
+          legend: { position: 'bottom', labels: { color:'#374151', font:{size:12} } },
+          tooltip: { enabled:true }
+        }
+      }
+    });
+  }
+
+  private createProjectStatsChart(): void {
+    new Chart(this.projectStatsChartRef.nativeElement, {
+      type: 'doughnut',
+      data: {
+        labels: ['In Progress','Completed','Overdue'],
+        datasets: [{
+          data: [24, 18, 7],
+          backgroundColor: ['#3b82f6','#10b981','#ef4444'],
+          borderWidth: 0,
+          hoverOffset: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '70%',
+        plugins: {
+          legend: { display:true, position:'right', labels:{ color:'#374151', font:{size:12} } },
+          tooltip: { enabled:true }
+        }
+      }
+    });
+  }
+
 }

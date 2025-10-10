@@ -1,0 +1,10 @@
+<aside class="sidebar-member" [class.closed]="!isOpen">
+  <ul>
+    <li *ngFor="let item of menuItems" title="{{ !isOpen ? item.name : '' }}">
+      <a [routerLink]="item.route" class="menu-link">
+        <span class="icon">{{ item.icon }}</span>
+        <span class="name" *ngIf="isOpen">{{ item.name }}</span>
+      </a>
+    </li>
+  </ul>
+</aside>

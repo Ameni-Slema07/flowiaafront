@@ -1,0 +1,91 @@
+<div class="dashboard-container">
+  <!-- Sidebar -->
+  <app-sidebar-manager [class.closed]="!isSidebarOpen"></app-sidebar-manager>
+
+  <!-- Wrapper principal -->
+  <div class="main-wrapper" [class.sidebar-open]="isSidebarOpen" [class.sidebar-closed]="!isSidebarOpen">
+
+    <!-- Navbar -->
+    <app-navbar-manager (menuToggle)="toggleSidebar()" [title]="'Rapport Projets'"></app-navbar-manager>
+
+    <!-- Contenu principal -->
+    <main class="main-content" [class.full-width]="!isSidebarOpen">
+      <div class="report-container">
+        <h2>📊 Rapport par projet</h2>
+
+        <!-- Filtres -->
+       <div class="filters-container">
+  <div class="filters">
+    <input type="date" [(ngModel)]="filterStartDate">
+    <input type="date" [(ngModel)]="filterEndDate">
+    <select [(ngModel)]="filterMember">
+      <option value="">Tous les membres</option>
+      <option *ngFor="let m of members" [value]="m.name">{{ m.name }}</option>
+    </select>
+  </div>
+
+  <div class="buttons">
+    <button class="btn-refresh" (click)="applyFilters()">🔄 Appliquer</button>
+    <button class="btn-refresh" (click)="downloadPDF()">📥 Télécharger PDF</button>
+  </div>
+</div>
+
+        <!-- Tableau des projets -->
+        <div class="task-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Projet</th>
+                <th>Membre(s)</th>
+                <th>Avancement</th>
+                <th>Taux de complétion</th>
+                <th>État</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let p of filteredProjects">
+                <td>{{ p.name }}</td>
+                <td>{{ p.members.join(', ') }}</td>
+                <td>
+                  <div class="progress-bar">
+                    <div class="progress" [style.width.%]="p.completion"></div>
+                  </div>
+                </td>
+                <td>{{ p.completion }}%</td>
+                <td>
+                  <span class="status-badge" [ngClass]="{
+  'en-cours': p.status === 'En cours',
+  'termine': p.status === 'Terminé',
+  'bloque': p.status === 'Bloqué'
+}">{{ p.status }}</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+       <div class="charts-container">
+  <div class="chart-card">
+    <h3>📊 Projets par état</h3>
+    <canvas baseChart
+            [data]="statusChartData"
+            [type]="statusChartType"
+            [options]="statusChartOptions">
+    </canvas>
+  </div>
+
+  <div class="chart-card">
+    <h3>📈 Avancement moyen par membre</h3>
+    <canvas baseChart
+            [data]="memberChartData"
+            [type]="memberChartType"
+            [options]="memberChartOptions">
+    </canvas>
+  </div>
+</div>
+
+
+      </div>
+    </main>
+  </div>
+</div>

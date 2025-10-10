@@ -1,111 +1,160 @@
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
-  <a class="navbar-brand d-flex align-items-center text-primary" routerLink="/">
-    <i class="fas fa-tachometer-alt me-2"></i> Flowia
-  </a>
+<div class="dashboard-container">
+  <!-- Sidebar -->
+  <app-sidebar [class.closed]="!isSidebarOpen"></app-sidebar>
 
-  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
-    <span class="navbar-toggler-icon"></span>
-  </button>
+  <!-- Wrapper contenu -->
+  <div class="main-wrapper" [class.sidebar-open]="isSidebarOpen" [class.sidebar-closed]="!isSidebarOpen">
+    
+    <!-- Navbar -->
+    <app-navbar 
+      (menuToggle)="toggleSidebar()" 
+      [isSidebarOpen]="isSidebarOpen"
+      [title]="'Dashboard Admin'">
+    </app-navbar>
 
-  <div class="collapse navbar-collapse" id="navbarContent">
-    <form class="d-none d-md-flex mx-auto w-50">
-      <input class="form-control" type="search" placeholder="Rechercher un projet ou tâche..." />
-    </form>
+    <!-- Contenu principal -->
+    <main class="main-content" [class.full-width]="!isSidebarOpen">
 
-    <ul class="navbar-nav ms-auto align-items-center">
-      <li class="nav-item position-relative mx-2">
-        <a class="nav-link" href="#">
-          <i class="fas fa-bell"></i>
-          <span class="badge bg-danger position-absolute top-0 start-100 translate-middle">3</span>
-        </a>
-      </li>
-      <li class="nav-item dropdown">
-        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
-          <img src="https://www.portraitprofessionnel.fr/wp-content/uploads/2022/02/Photographe_profesionnel_portrait_studio_a_Paris-1.jpg"
-               class="rounded-circle me-2" width="30" height="30" alt="Avatar" />
-          <span class="d-none d-md-inline">ameni</span>
-        </a>
-        <ul class="dropdown-menu dropdown-menu-end shadow">
-          <li><a class="dropdown-item" href="#"><i class="fas fa-user-circle me-2"></i>Mon profil</a></li>
-          <li><a class="dropdown-item" href="#"><i class="fas fa-cogs me-2"></i>Paramètres</a></li>
-          <li><hr class="dropdown-divider"></li>
-          <li><a class="dropdown-item text-danger" href="#"><i class="fas fa-sign-out-alt me-2"></i>Déconnexion</a></li>
-        </ul>
-      </li>
-    </ul>
-  </div>
-</nav>
-
-<div class="container-fluid flex-grow-1">
-  <div class="row no-gutters">
-    <!-- Sidebar -->
-    <nav class="col-lg-2 col-md-3 sidebar bg-white border-end p-3">
-      <h4><i class="fas fa-home me-2"></i>Admin</h4>
-      <ul class="nav flex-column">
-        <li class="nav-item" *ngFor="let menu of menus">
-          <a class="nav-link" [routerLink]="menu.link" *ngIf="!menu.submenu">
-            <i [class]="menu.icon"></i> {{ menu.title }}
-          </a>
-          <a class="nav-link d-flex justify-content-between align-items-center"
-             data-bs-toggle="collapse" [attr.data-bs-target]="'#' + menu.id"
-             *ngIf="menu.submenu">
-            <span><i [class]="menu.icon"></i> {{ menu.title }}</span>
-            <i class="fas fa-chevron-down"></i>
-          </a>
-          <ul class="collapse list-unstyled ps-3" [id]="menu.id" *ngIf="menu.submenu">
-            <li *ngFor="let sub of menu.submenu">
-              <a class="nav-link" [routerLink]="sub.link">{{ sub.title }}</a>
-            </li>
-          </ul>
-        </li>
-      </ul>
-    </nav>
-
-    <!-- Main Content -->
-    <main class="col-lg-10 col-md-9 px-4 py-4">
-      <!-- Cards Summary -->
-      <div class="row mb-4">
-        <div class="col-sm-6 col-md-3 mb-3" *ngFor="let card of cardsSummary">
-          <div class="card shadow-sm p-3 text-white" [ngClass]="card.bgClass">
-            <h4>{{ card.value }}</h4>
-            <p class="mb-0">{{ card.label }}</p>
+      <!-- Ligne supérieure: cards + doughnut chart -->
+<div class="cards-charts-row">
+  <div class="cards-container">
+          <div class="card-summary card-projects">
+            <span class="material-icons">folder</span>
+            <div>
+              <h4>12</h4>
+              <p>Projects</p>
+            </div>
           </div>
-        </div>
-      </div>
-
-      <!-- Charts -->
-      <div class="row">
-        <div class="col-lg-6 mb-4" *ngFor="let chart of charts">
-          <div class="card shadow-sm p-3">
-            <h5>{{ chart.title }}</h5>
-            <canvas [id]="chart.id" class="chart-canvas"></canvas>
+          <div class="card-summary card-tasks">
+            <span class="material-icons">task</span>
+            <div>
+              <h4>19</h4>
+              <p>Tasks</p>
+            </div>
           </div>
-        </div>
-      </div>
-
-      <!-- Tables Overview -->
-      <div class="row">
-        <div class="col-lg-6 mb-4" *ngFor="let table of tables">
-          <div class="card shadow-sm p-3">
-            <h6>{{ table.title }}</h6>
-            <div class="table-responsive">
-              <table class="table table-sm mb-0">
-                <thead class="thead-light">
-                  <tr>
-                    <th *ngFor="let th of table.headers">{{ th }}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr *ngFor="let row of table.rows">
-                    <td *ngFor="let cell of row">{{ cell }}</td>
-                  </tr>
-                </tbody>
-              </table>
+          <div class="card-summary card-users">
+            <span class="material-icons">group</span>
+            <div>
+              <h4>3</h4>
+              <p>Users</p>
+            </div>
+          </div>
+          <div class="card-summary card-overdue">
+            <span class="material-icons">error</span>
+            <div>
+              <h4>5</h4>
+              <p>Overdue</p>
             </div>
           </div>
         </div>
+
+        <!-- Doughnut Chart -->
+  <div class="stats-card">
+    <h6>📊 Project Statistics</h6>
+    <canvas #projectStatsChart></canvas>
+  </div>
+</div>
+
+      <!-- Grille des autres charts -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h5>📊 Projects per Month</h5>
+          <canvas #projectsChart></canvas>
+        </div>
+        <div class="chart-card">
+          <h5>📈 Task Evolution</h5>
+          <canvas #tasksChart></canvas>
+        </div>
+        <div class="chart-card">
+          <h5>🧑‍💻 User Growth</h5>
+          <canvas #usersChart></canvas>
+        </div>
       </div>
+
+      <!-- Tableau Overview -->
+      <div class="tables-overview">
+        <div class="card shadow-sm">
+          <h6>Projects Overview</h6>
+          <div class="table-responsive">
+            <table class="table table-sm mb-0">
+              <thead>
+                <tr>
+                  <th>Project</th>
+                  <th>Status</th>
+                  <th>Progress</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Website Redesign</td>
+                  <td><span class="status-pill pill-green">In Progress</span></td>
+                  <td>
+                    <div class="progress">
+                      <div class="progress-bar bg-primary" style="width: 80%"></div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Mobile App</td>
+                  <td><span class="status-pill pill-gray">Completed</span></td>
+                  <td>
+                    <div class="progress">
+                      <div class="progress-bar bg-success" style="width: 100%"></div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Marketing Campaign</td>
+                  <td><span class="status-pill pill-yellow">On Hold</span></td>
+                  <td>
+                    <div class="progress">
+                      <div class="progress-bar bg-warning" style="width: 50%"></div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card shadow-sm">
+          <h6>Tasks Overview</h6>
+          <div class="table-responsive">
+            <table class="table table-sm mb-0">
+              <thead>
+                <tr>
+                  <th>Task</th>
+                  <th>Status</th>
+                  <th>Due Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Design Mockups</td>
+                  <td>Completed</td>
+                  <td>Apr 20, 2024</td>
+                </tr>
+                <tr>
+                  <td>Content Creation</td>
+                  <td>In Progress</td>
+                  <td>May 10, 2024</td>
+                </tr>
+                <tr>
+                  <td>User Testing</td>
+                  <td>Not Started</td>
+                  <td>May 18, 2024</td>
+                </tr>
+                <tr>
+                  <td>Documentation</td>
+                  <td class="text-danger font-weight-bold">Overdue</td>
+                  <td>Apr 23, 2024</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
     </main>
   </div>
 </div>

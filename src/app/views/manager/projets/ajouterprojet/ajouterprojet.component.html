@@ -1,0 +1,37 @@
+<div class="modal show">
+  <div class="modal-content">
+    <h3>Ajouter un projet</h3>
+    <form #projectForm="ngForm" (ngSubmit)="onSubmit(projectForm)">
+      
+      <!-- Nom du projet -->
+      <div class="form-group">
+        <label for="name">Nom du projet</label>
+        <input type="text" id="name" name="name" [(ngModel)]="newProject.name" required />
+      </div>
+
+      <!-- Description -->
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" [(ngModel)]="newProject.description" rows="3" required></textarea>
+      </div>
+
+      <!-- Client -->
+      <div class="form-group">
+        <label for="client">Client</label>
+        <input type="text" id="client" name="client" [(ngModel)]="newProject.client" required />
+      </div>
+
+      <!-- Échéance -->
+      <div class="form-group">
+        <label for="deadline">Échéance</label>
+        <input type="date" id="deadline" name="deadline" [(ngModel)]="newProject.deadline" required />
+      </div>
+
+      <!-- Actions -->
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" (click)="closeModal()">Annuler</button>
+        <button type="submit" class="btn btn-primary" [disabled]="projectForm.invalid">Ajouter</button>
+      </div>
+    </form>
+  </div>
+</div>

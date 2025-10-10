@@ -1,0 +1,118 @@
+<div class="dashboard-container">
+
+  <!-- ✅ Notification -->
+  <div *ngIf="notificationMessage" class="notification">
+    {{ notificationMessage }}
+  </div>
+
+  <!-- Sidebar -->
+  <app-sidebar-manager [class.closed]="!isSidebarOpen"></app-sidebar-manager>
+
+  <!-- Wrapper principal -->
+  <div class="main-wrapper" [class.sidebar-open]="isSidebarOpen" [class.sidebar-closed]="!isSidebarOpen">
+    
+    <!-- Navbar -->
+    <app-navbar-manager 
+      (menuToggle)="toggleSidebar()" 
+      [title]="'Gestion des Projets'">
+    </app-navbar-manager>
+
+    <!-- Conteneur Objectifs -->
+    <div class="objective-container">
+      <div class="objective-header">
+        <h2>Objectifs 🎯</h2>
+        <button class="btn-add" (click)="openAddModal()">+ Ajouter Objectif</button>
+      </div>
+
+      <!-- Liste des objectifs -->
+      <div class="objective-cards">
+        <div *ngFor="let obj of objectives" 
+             class="objective-card" 
+             (click)="openDetailModal(obj)">
+          <h3>{{ obj.title }}</h3>
+          <p>{{ obj.description }}</p>
+
+          <div class="progress-bar">
+            <div class="progress" [style.width.%]="obj.progress"></div>
+          </div>
+          <p>Progression : {{ obj.progress }}%</p>
+
+          <!-- Projets liés pour manager -->
+          <p *ngIf="obj.projects?.length">Projets liés :</p>
+          <ul *ngIf="obj.projects?.length">
+            <li *ngFor="let p of obj.projects">{{ p.title }}</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Modal détail objectif -->
+      <div class="modal" *ngIf="selectedObjective">
+        <div class="modal-content">
+          <span class="close" (click)="closeDetailModal()">&times;</span>
+
+          <h3>{{ selectedObjective.title }}</h3>
+          <p>{{ selectedObjective.description }}</p>
+          <p>Progression globale : {{ selectedObjective.progress }}%</p>
+
+          <!-- KR -->
+          <h4 *ngIf="selectedObjective.keyResults?.length">Résultats Clés :</h4>
+          <div *ngFor="let kr of selectedObjective?.keyResults">
+            <p>{{ kr.title }} → {{ kr.progress }}%</p>
+<input type="number" [value]="kr.currentValue" (change)="updateKeyResult(kr, $event)">
+          </div>
+
+          <!-- Projets -->
+          <h4 *ngIf="selectedObjective.projects?.length">Projets liés :</h4>
+          <ul *ngIf="selectedObjective.projects?.length">
+            <li *ngFor="let p of selectedObjective.projects">{{ p.title }}</li>
+          </ul>
+
+          <!-- Tâches -->
+          <h4 *ngIf="selectedObjective.tasks?.length">Tâches liées :</h4>
+          <ul *ngIf="selectedObjective.tasks?.length">
+            <li *ngFor="let t of selectedObjective.tasks">
+              <input type="checkbox" [(ngModel)]="t.completed" (change)="toggleTaskCompletion(t)">
+              {{ t.title }}
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Modal création objectif -->
+      <div class="modal" *ngIf="showAddModal">
+        <div class="modal-content">
+          <span class="close" (click)="closeAddModal()">&times;</span>
+          <h3>Créer un objectif</h3>
+
+          <form [formGroup]="objectiveForm" (ngSubmit)="submitObjective()">
+            <label>Titre :</label>
+            <input type="text" formControlName="title">
+
+            <label>Description :</label>
+            <textarea formControlName="description"></textarea>
+
+            <label>Date début :</label>
+            <input type="date" formControlName="startDate">
+
+            <label>Date fin :</label>
+            <input type="date" formControlName="endDate">
+
+            <div formArrayName="keyResults">
+              <h4>Résultats Clés :</h4>
+              <div *ngFor="let kr of keyResults.controls; let i = index" [formGroupName]="i">
+                <input type="text" placeholder="Titre KR" formControlName="title">
+                <input type="number" placeholder="Target" formControlName="targetValue">
+                <input type="number" placeholder="Current" formControlName="currentValue">
+                <button type="button" (click)="removeKeyResult(i)">Supprimer KR</button>
+              </div>
+              <button type="button" (click)="addKeyResult()">+ Ajouter KR</button>
+            </div>
+
+            <button type="submit">Créer Objectif</button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

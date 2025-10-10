@@ -1,0 +1,23 @@
+<div class="attention-container">
+  <h2>⚠️ Projets à attention</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nom du projet</th>
+        <th>Date limite</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let project of attentionProjects">
+        <td>{{ project.name }}</td>
+        <td>{{ project.deadline | date:'dd/MM/yyyy' }}</td>
+        <td>{{ project.status }}</td>
+      </tr>
+      <tr *ngIf="attentionProjects.length === 0">
+        <td colspan="3" class="no-projects">Aucun projet à attention !</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

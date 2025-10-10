@@ -1,0 +1,80 @@
+
+<div class="dashboard-container">
+  <!-- Sidebar Manager -->
+  <app-sidebar [class.closed]="!isSidebarOpen"    >
+</app-sidebar>
+
+  <!-- Wrapper contenu -->
+  <div class="main-wrapper" [class.sidebar-open]="isSidebarOpen" [class.sidebar-closed]="!isSidebarOpen">
+
+    <!-- Navbar Manager -->
+    <app-navbar 
+      (menuToggle)="toggleSidebar()"     [isSidebarOpen]="isSidebarOpen"
+      [title]="'Dashboard Admin'">
+    </app-navbar>
+
+    <!-- Contenu principal -->
+    <main class="main-content"  [class.full-width]="!isSidebarOpen">
+      <router-outlet></router-outlet>
+
+    <!-- Header -->
+    <div class="header mb-4">
+      <div class="left-section">
+        <h3>Projets</h3>
+        <span class="path">Dashboard /Projets / Modifier</span>
+      </div>
+      <div class="right-section">
+        <span class="date-range">{{ today | date:'longDate' }}</span>
+        <i class="calendar-icon">📅</i>
+      </div>
+    </div>
+
+    <!-- Formulaire -->
+    <div class="content">
+      <form [formGroup]="editProjectForm" (ngSubmit)="updateProject()" class="card p-4 shadow-sm">
+
+        <div class="form-group mb-3">
+          <label>Nom du projet</label>
+          <input type="text" class="form-control" formControlName="nom">
+        </div>
+
+        <div class="form-group mb-3">
+          <label>Description</label>
+          <textarea class="form-control" formControlName="description"></textarea>
+        </div>
+
+        <div class="form-group mb-3">
+          <label>Statut</label>
+          <select class="form-control" formControlName="statut">
+            <option value="En cours">En cours</option>
+            <option value="Terminé">Terminé</option>
+            <option value="En attente">En attente</option>
+          </select>
+        </div>
+
+        <div class="form-group mb-3">
+          <label>Client</label>
+          <input type="text" class="form-control" formControlName="client">
+        </div>
+
+        <div class="form-group mb-3">
+          <label>Chef de projet</label>
+          <input type="text" class="form-control" formControlName="chefProjet">
+        </div>
+
+        <div class="form-group mb-3">
+          <label>Date de début</label>
+          <input type="date" class="form-control" formControlName="dateDebut">
+        </div>
+
+        <div class="form-group mb-3">
+          <label>Date de fin</label>
+          <input type="date" class="form-control" formControlName="dateFin">
+        </div>
+
+        <button class="btn btn-success mt-3" type="submit">
+          Mettre à jour
+        </button>
+      </form>
+    </div>
+

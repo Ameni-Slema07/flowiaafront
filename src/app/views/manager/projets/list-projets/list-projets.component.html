@@ -1,0 +1,116 @@
+<div class="dashboard-container">
+  <!-- Sidebar -->
+  <app-sidebar-manager [class.closed]="!isSidebarOpen"></app-sidebar-manager>
+
+  <!-- Wrapper principal (Navbar + contenu) -->
+  <div class="main-wrapper" [class.sidebar-open]="isSidebarOpen" [class.sidebar-closed]="!isSidebarOpen">
+    
+    <!-- Navbar -->
+    <app-navbar-manager 
+      (menuToggle)="toggleSidebar()" 
+      [title]="'Gestion des Projets'">
+    </app-navbar-manager>
+
+    <!-- Contenu principal -->
+    <main class="main-content" [class.full-width]="!isSidebarOpen">
+      <div class="projects-container tasks-container">
+        <h2>Tous les projets</h2>
+
+        <!-- Filtres + Ajouter projet -->
+        <div class="filters-container">
+          <div class="filters">
+            <!-- Filtre Statut -->
+            <select [(ngModel)]="filterStatus">
+              <option value="">Tous les statuts</option>
+              <option value="Actif">Actif</option>
+              <option value="Terminé">Terminé</option>
+              <option value="En retard">En retard</option>
+            </select>
+
+            <!-- Filtre Équipe -->
+            <select [(ngModel)]="filterTeam">
+              <option value="">Tous les effectifs</option>
+              <option *ngFor="let n of [1,2,3,4,5,6]" [value]="n">{{ n }} membres</option>
+            </select>
+          </div>
+
+          <!-- Bouton Ajouter Projet -->
+          <button class="add-project-btn" (click)="showAddProjectModal = true">
+            ➕ Ajouter un projet
+          </button>
+        </div>
+
+        <!-- Composant Ajouter Projet -->
+        <app-ajouter-projet
+          *ngIf="showAddProjectModal"
+          (closeModalEvent)="showAddProjectModal = false">
+        </app-ajouter-projet>
+
+        <!-- Tableau des projets -->
+        <div class="task-table project-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Nom</th>
+                <th>Statut</th>
+                <th>Échéance</th>
+                <th>Équipe</th>
+                <th>Client</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let project of filteredProjects">
+                <td>{{ project.name }}</td>
+                <td>
+                  <span class="status-badge" [style.backgroundColor]="getStatusColor(project.status)">
+                    {{ project.status }}
+                  </span>
+                </td>
+                <td>{{ project.deadline }}</td>
+                <td>{{ project.teamMembers }}</td>
+                <td>{{ project.client }}</td>
+                <td class="actions">
+                  <!-- Bouton Edit -->
+                  <button class="icon-btn edit" (click)="openEditModal(project)">
+                    <span class="material-icons">edit</span>
+                  </button>
+
+                  <!-- Bouton Delete -->
+                  <button class="icon-btn delete" (click)="confirmDelete(project.id)">
+                    <span class="material-icons">delete</span>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Modal Modifier Projet -->
+        <div class="modal" [class.show]="showEditModal">
+          <div class="modal-content">
+            <app-modifier-projet
+              *ngIf="selectedProject"
+              [project]="selectedProject"
+              (closeModal)="closeEditModal()"
+              (projectUpdated)="refreshProjects()">
+            </app-modifier-projet>
+          </div>
+        </div>
+
+        <!-- Modal de confirmation suppression -->
+        <div class="modal" [class.show]="showModal">
+          <div class="modal-content">
+            <h3>Confirmer la suppression</h3>
+            <p>Êtes-vous sûr de vouloir supprimer ce projet ?</p>
+            <div class="modal-actions">
+              <button class="btn btn-secondary" (click)="closeModal()">Annuler</button>
+              <button class="btn btn-danger" (click)="deleteConfirmed()">Supprimer</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</div>

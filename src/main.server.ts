@@ -1,7 +1,15 @@
+import { enableProdMode } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { AppComponent } from './app/app.component';
-import { config } from './app/app.config.server';
 
-const bootstrap = () => bootstrapApplication(AppComponent, config);
+// Si tu veux activer le mode production, mets true ici
+const production = false;
 
-export default bootstrap;
+if (production) {
+  enableProdMode();
+}
+
+// Export d'une fonction de bootstrap pour SSR
+export default function bootstrap() {
+  return bootstrapApplication(AppComponent);
+}

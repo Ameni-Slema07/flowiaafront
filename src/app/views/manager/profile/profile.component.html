@@ -1,0 +1,132 @@
+<div class="dashboard-container">
+  <!-- Sidebar -->
+  <app-sidebar-manager [class.closed]="!isSidebarOpen"></app-sidebar-manager>
+
+  <div class="main-wrapper" [class.sidebar-open]="isSidebarOpen" [class.sidebar-closed]="!isSidebarOpen">
+    <!-- Navbar -->
+    <app-navbar-manager
+      (menuToggle)="toggleSidebar()"
+      [title]="'Gestion des Membres'">
+    </app-navbar-manager>
+
+    <main class="main-content" [class.full-width]="!isSidebarOpen">
+      <div class="members-container">
+        <h2>Mon profile</h2>
+
+
+<div class="profile-container">
+  <!-- Partie gauche : profil utilisateur -->
+  <div class="profile-card">
+    <div class="profile-header">
+      <img src="https://i.pravatar.cc/150?img=3" alt="User" class="profile-img" />
+      <div class="profile-info">
+        <h2>Ameni Slema</h2>
+        <p class="role">Product Designer</p>
+      </div>
+      <button class="settings-btn">⚙️</button>
+    </div>
+
+    <div class="profile-actions">
+      <button>📧</button>
+      <button>📞</button>
+      <button>💬</button>
+      <button>🎥</button>
+    </div>
+
+    <div class="time-slots">
+      <span>April, 2024</span>
+      <button class="meetings-btn">Meetings <span>3</span></button>
+    </div>
+  </div>
+
+  <!-- Partie droite : contenu -->
+  <div class="profile-content">
+
+    <!-- Projets en cours -->
+    <div class="projects">
+      <h3>Ongoing Projects</h3>
+      <div class="project-cards">
+        <div class="project-card yellow">
+          <p class="date">March 05, 2024</p>
+          <h4>Web Designing</h4>
+          <p class="tag">Prototyping</p>
+          <div class="progress"><span style="width: 80%"></span></div>
+          <small>2 Days Left</small>
+        </div>
+
+        <div class="project-card blue">
+          <p class="date">March 08, 2024</p>
+          <h4>Mobile App</h4>
+          <p class="tag">Design</p>
+          <div class="progress"><span style="width: 60%"></span></div>
+          <small>5 Days Left</small>
+        </div>
+
+        <div class="project-card pink">
+          <p class="date">March 12, 2024</p>
+          <h4>Dashboard</h4>
+          <p class="tag">Wireframe</p>
+          <div class="progress"><span style="width: 70%"></span></div>
+          <small>8 Days Left</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Informations & calendrier & inbox -->
+    <div class="bottom-section">
+
+      <!-- Infos -->
+      <div class="info-card">
+        <h3>Detailed Information</h3>
+        <ul>
+          <li><strong>Full Name:</strong> Ameni Slema <span class="status online">Online</span></li>
+          <li><strong>Email:</strong> amenislema&#64;gmail.com</li>
+          <li><strong>Contact:</strong> (555) 555-5674</li>
+          <li><strong>Designation:</strong> Product Designer</li>
+          <li><strong>Availability:</strong> Schedule the time slot</li>
+        </ul>
+      </div>
+
+<!-- Calendrier -->
+<div class="calendar-card">
+  <h3>Calendar</h3>
+  <div class="calendar-header">
+    <button (click)="prevMonth()">◀</button>
+    <span>{{ monthNames[currentMonth] }} {{ currentYear }}</span>
+    <button (click)="nextMonth()">▶</button>
+  </div>
+
+  <div class="calendar-grid">
+    <div class="day-name" *ngFor="let d of dayNames">{{ d }}</div>
+    <div 
+      class="day" 
+      *ngFor="let day of daysInMonth"
+      [class.today]="isToday(day)"
+      [class.active]="isSelected(day)"
+      (click)="selectDay(day)">
+      {{ day.getDate() }}
+    </div>
+  </div>
+</div>
+
+
+      <!-- Inbox -->
+      <div class="inbox-card">
+        <h3>Inbox</h3>
+        <div class="message">
+          <strong>Web Designing</strong>
+          <p>Hey tell me about progress of project? Waiting for your response</p>
+        </div>
+        <div class="message dark">
+          <strong>Stephanie</strong>
+          <p>I got your first assignment. It was quite good 👍</p>
+        </div>
+        <div class="message">
+          <strong>William</strong>
+          <p>I want some changes in previous work you sent me. Waiting for your reply.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

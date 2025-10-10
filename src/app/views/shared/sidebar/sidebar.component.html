@@ -1,0 +1,100 @@
+<aside class="sidebar">
+  <!-- Logo + profil -->
+  <div class="logo-container">
+    <img src="assets/img/logo.flowia-.png" alt="Logo Flowia" class="logo">
+    <h2>Flowia</h2>
+  </div>
+
+  <ul class="sidebar-menu">
+    <!-- Dashboard -->
+    <li>
+      <a routerLink="/dashboard" routerLinkActive="active">
+        <span class="material-icons">dashboard</span> Dashboard
+      </a>
+    </li>
+
+    <!-- Users -->
+    <li>
+      <a href="javascript:void(0)" (click)="toggleUsersSubMenu()">
+        <span class="material-icons">group</span> Users
+        <span class="material-icons arrow" [class.open]="isUsersSubMenuOpen">expand_more</span>
+      </a>
+      <ul class="sub-menu" [class.show]="isUsersSubMenuOpen">
+        <li><a routerLink="/user/list"><span class="material-icons">person</span> Liste des utilisateurs</a></li>
+        <li><a routerLink="/user/add"><span class="material-icons">person_add</span> Ajouter utilisateur</a></li>
+        <li><a routerLink="/user/edit"><span class="material-icons">edit</span> Modifier utilisateur</a></li>
+      </ul>
+    </li>
+
+    <!-- Projects -->
+    <li>
+      <a href="javascript:void(0)" (click)="toggleProjectsSubMenu()">
+        <span class="material-icons">folder</span> Projets
+        <span class="material-icons arrow" [class.open]="isProjectsSubMenuOpen">expand_more</span>
+      </a>
+      <ul class="sub-menu" [class.show]="isProjectsSubMenuOpen">
+        <li><a routerLink="/projet/list"><span class="material-icons">folder_open</span> Liste des projets</a></li>
+        <li><a routerLink="/projet/add"><span class="material-icons">add_box</span> Ajouter projet</a></li>
+        <li><a routerLink="/projet/edit"><span class="material-icons">edit</span> Modifier projet</a></li>
+        <li><a routerLink="/projet/suivi"><span class="material-icons">trending_up</span> Suivi d’avancement</a></li>
+        <li><a routerLink="/projet/assignation"><span class="material-icons">assignment_ind</span> Assignation d’équipe</a></li>
+      </ul>
+    </li>
+
+    <!-- Managers -->
+    <li>
+      <a href="javascript:void(0)" (click)="toggleManagersSubMenu()">
+        <span class="material-icons">supervisor_account</span> Managers
+        <span class="material-icons arrow" [class.open]="isManagersSubMenuOpen">expand_more</span>
+      </a>
+      <ul class="sub-menu" [class.show]="isManagersSubMenuOpen">
+        <li><a routerLink="/manager/all"><span class="material-icons">people</span> Liste manager</a></li>
+        <li><a routerLink="/manager/add"><span class="material-icons">person_add</span> Ajouter manager</a></li>
+        <li><a routerLink="/manager/affect"><span class="material-icons">group_add</span> Affecter manager</a></li>
+        <li><a routerLink="/manager/edit"><span class="material-icons">edit</span> Modifier manager</a></li>
+        <li><a routerLink="/manager/assign"><span class="material-icons">assignment</span> Projets assignés</a></li>
+      </ul>
+    </li>
+
+    <!-- Reports -->
+    <li>
+      <a href="javascript:void(0)" (click)="toggleReportsSubMenu()">
+        <span class="material-icons">analytics</span> Reports
+        <span class="material-icons arrow" [class.open]="isReportsSubMenuOpen">expand_more</span>
+      </a>
+      <ul class="sub-menu" [class.show]="isReportsSubMenuOpen">
+        <li><a routerLink="/report/generate"><span class="material-icons">bar_chart</span> Générer rapports</a></li>
+        <li><a routerLink="/report/export"><span class="material-icons">file_download</span> Export PDF / Excel</a></li>
+        <li><a routerLink="/report/rh"><span class="material-icons">badge</span> Rapports RH</a></li>
+        <li><a routerLink="/report/performance"><span class="material-icons">trending_up</span> Analyser performance</a></li>
+        <li><a routerLink="/report/task"><span class="material-icons">assignment</span> Rapports sur les tâches</a></li>
+      </ul>
+    </li>
+
+    <!-- Mailbox & Calendar -->
+    <li>
+      <a routerLink="/mail">
+        <span class="material-icons">mail</span> Mailbox & Calendar
+      </a>
+    </li>
+
+    <!-- Settings -->
+    <li>
+      <a href="javascript:void(0)" (click)="toggleSettingsSubMenu()">
+        <span class="material-icons">settings</span> Settings
+        <span class="material-icons arrow" [class.open]="isSettingsSubMenuOpen">expand_more</span>
+      </a>
+      <ul class="sub-menu" [class.show]="isSettingsSubMenuOpen">
+        <li><a routerLink="/setting"><span class="material-icons">manage_accounts</span> Paramètres du compte</a></li>
+        <li><a routerLink="/setting/s"><span class="material-icons">security</span> Sécurité</a></li>
+      </ul>
+    </li>
+
+    <!-- Logout -->
+    <li>
+      <a class="nav-link" routerLink="/logout" routerLinkActive="active">
+        <span class="material-icons">logout</span> Déconnexion
+      </a>
+    </li>
+  </ul>
+</aside>

@@ -1,0 +1,83 @@
+<div class="dashboard-member">
+  <app-navbar-member [memberName]="memberName" (toggleSidebarEvent)="toggleSidebar()"></app-navbar-member>
+
+  <div class="content-wrapper" [class.sidebar-closed]="!isSidebarOpen">
+    <app-sidebar-member [isOpen]="isSidebarOpen"></app-sidebar-member>
+
+    <div class="profile-container">
+      <!-- Carte profil -->
+      <div class="profile-card">
+        <img [src]="member.avatar" alt="Avatar" class="profile-avatar">
+        <h2>{{ member.name }}</h2>
+        <p class="role">{{ member.role }}</p>
+        <p class="bio">{{ member.bio }}</p>
+
+        <!-- Infos -->
+        <div class="profile-info">
+          <p><strong>Email:</strong> {{ member.email }}</p>
+          <p><strong>Téléphone:</strong> {{ member.phone }}</p>
+          <p><strong>Localisation:</strong> {{ member.location }}</p>
+        </div>
+
+        <!-- Compétences -->
+        <div class="skills-section">
+          <h3>Compétences</h3>
+          <div class="skills">
+            <span *ngFor="let skill of member.skills" class="skill-badge">{{ skill }}</span>
+          </div>
+        </div>
+
+        <!-- Boutons -->
+        <div class="profile-actions">
+          <button (click)="openEditProfile()">✏️ Modifier Profil</button>
+          <button (click)="openChangePassword()">🔑 Changer Mot de Passe</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Modification Profil -->
+    <div class="modal-backdrop" *ngIf="isEditModalOpen">
+      <div class="modal-card">
+        <h2>Modifier Profil</h2>
+
+        <label>Nom :</label>
+        <input type="text" [(ngModel)]="member.name">
+
+        <label>Email :</label>
+        <input type="email" [(ngModel)]="member.email">
+
+        <label>Rôle :</label>
+        <input type="text" [(ngModel)]="member.role">
+
+        <label>Bio :</label>
+        <textarea rows="3" [(ngModel)]="member.bio"></textarea>
+
+        <div class="modal-actions">
+          <button (click)="saveProfile()">💾 Sauvegarder</button>
+          <button (click)="closeEditProfile()">❌ Annuler</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Changement Mot de Passe -->
+    <div class="modal-backdrop" *ngIf="isChangePasswordOpen">
+      <div class="modal-card">
+        <h2>Changer le Mot de Passe</h2>
+
+        <label>Mot de passe actuel :</label>
+        <input type="password" [(ngModel)]="passwordData.currentPassword">
+
+        <label>Nouveau mot de passe :</label>
+        <input type="password" [(ngModel)]="passwordData.newPassword">
+
+        <label>Confirmer le nouveau mot de passe :</label>
+        <input type="password" [(ngModel)]="passwordData.confirmPassword">
+
+        <div class="modal-actions">
+          <button (click)="savePassword()">💾 Sauvegarder</button>
+          <button (click)="closeChangePassword()">❌ Annuler</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

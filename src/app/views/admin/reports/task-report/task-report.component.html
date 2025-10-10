@@ -1,0 +1,79 @@
+
+<div class="dashboard-container">
+  <!-- Sidebar Manager -->
+  <app-sidebar [class.closed]="!isSidebarOpen"    >
+</app-sidebar>
+
+  <!-- Wrapper contenu -->
+  <div class="main-wrapper" [class.sidebar-open]="isSidebarOpen" [class.sidebar-closed]="!isSidebarOpen">
+
+    <!-- Navbar Manager -->
+    <app-navbar 
+      (menuToggle)="toggleSidebar()"     [isSidebarOpen]="isSidebarOpen"
+      [title]="'Dashboard Admin'">
+    </app-navbar>
+
+    <!-- Contenu principal -->
+    <main class="main-content"  [class.full-width]="!isSidebarOpen">
+      <router-outlet></router-outlet>
+    <!-- Header -->
+    <div class="header mb-4">
+      <div class="left-section">
+        <h3>📋Rapports sur les tâches</h3>
+        <span class="path">Dashboard / Reports / tâches</span>
+      </div>
+      <div class="right-section">
+        <span class="date-range">{{ today | date:'longDate' }}</span>
+        <i class="calendar-icon">📅</i>
+      </div>
+    </div>
+    <div class="task-dashboard">
+
+  <!-- Sélecteur -->
+  <div class="filter mb-4">
+    <label for="reportSelect">Choisir un rapport :</label>
+    <select id="reportSelect" [(ngModel)]="selectedReport" class="form-select w-auto">
+      <option value="all">Tous</option>
+      <option value="tasks">Suivi des tâches</option>
+      <option value="time">Temps passé</option>
+    </select>
+  </div>
+
+  <!-- Rapport de suivi des tâches -->
+  <div *ngIf="selectedReport === 'tasks' || selectedReport === 'all'" class="report-section">
+    <h3>📋 Rapport de suivi des tâches</h3>
+    <table class="task-table">
+      <thead>
+        <tr>
+          <th>Tâche</th>
+          <th>Statut</th>
+          <th>Priorité</th>
+          <th>Échéance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let task of tasks">
+          <td>{{ task.title }}</td>
+          <td>
+            <span class="status" [ngClass]="task.status.toLowerCase()">{{ task.status }}</span>
+          </td>
+          <td>
+            <span class="priority" [ngClass]="task.priority.toLowerCase()">{{ task.priority }}</span>
+          </td>
+          <td>{{ task.due | date:'dd/MM/yyyy' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Rapport de temps passé -->
+  <div *ngIf="selectedReport === 'time' || selectedReport === 'all'" class="report-section">
+    <h3>⏱ Rapport de temps passé</h3>
+    <canvas baseChart
+      [data]="timeChartData"
+      [options]="timeChartOptions"
+      [type]="'bar'">
+    </canvas>
+  </div>
+
+</div>

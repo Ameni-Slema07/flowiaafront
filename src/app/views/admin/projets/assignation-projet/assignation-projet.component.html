@@ -1,0 +1,71 @@
+<div class="dashboard-container">
+  <app-sidebar [class.closed]="!isSidebarOpen"></app-sidebar>
+
+  <div class="main-wrapper" [class.sidebar-open]="isSidebarOpen" [class.sidebar-closed]="!isSidebarOpen">
+    <app-navbar 
+      (menuToggle)="toggleSidebar()" 
+      [isSidebarOpen]="isSidebarOpen"
+      [title]="'Dashboard Admin'">
+    </app-navbar>
+
+    <main class="main-content" [class.full-width]="!isSidebarOpen">
+      <router-outlet></router-outlet>
+
+      <div class="header mb-4 d-flex justify-content-between align-items-center">
+        <div class="left-section">
+          <h3>Assignation de projet</h3>
+          <span class="path">Projets / Assignation</span>
+        </div>
+        <div class="right-section">
+          <span class="date-range">{{ today | date:'longDate' }}</span>
+          <i class="calendar-icon">📅</i>
+        </div>
+      </div>
+
+      <form [formGroup]="assignForm" (ngSubmit)="submitAssignment()" class="card p-4 shadow-sm assign-card">
+
+        <!-- Projet -->
+        <div class="form-group mb-3">
+          <label>Projet</label>
+          <select formControlName="project" class="form-control">
+            <option value="" disabled selected>Choisir un projet</option>
+            <option *ngFor="let project of projects" [value]="project.id">
+              {{ project.nom }}
+            </option>
+          </select>
+          <div *ngIf="assignForm.get('project')?.touched && assignForm.get('project')?.invalid" class="text-danger">
+            Veuillez sélectionner un projet.
+          </div>
+        </div>
+
+        <!-- Manager -->
+        <div class="form-group mb-3">
+          <label>Choisir un manager</label>
+<select formControlName="manager" class="form-control">
+  <option value="" disabled selected>Choisir un manager disponible</option>
+  <option *ngFor="let manager of availableManagers" [value]="manager.id">
+    {{ manager.nom }} - {{ manager.available ? 'Disponible' : 'Indisponible' }}
+  </option>
+</select>
+
+          <div *ngIf="assignForm.get('manager')?.touched && assignForm.get('manager')?.invalid" class="text-danger">
+            Veuillez sélectionner un manager.
+          </div>
+        </div>
+
+        <!-- Date limite -->
+        <div class="form-group mb-3">
+          <label>Date limite</label>
+          <input type="date" formControlName="deadline" class="form-control">
+          <div *ngIf="assignForm.get('deadline')?.touched && assignForm.get('deadline')?.invalid" class="text-danger">
+            Veuillez sélectionner une date limite.
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-3" [disabled]="assignForm.invalid">
+          <span class="material-icons">assignment_ind</span> Assigner
+        </button>
+      </form>
+    </main>
+  </div>
+</div>

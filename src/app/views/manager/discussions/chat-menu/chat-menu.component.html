@@ -1,0 +1,31 @@
+<!-- Bulle flottante draggable -->
+<div class="chat-bubble"
+     (click)="toggleMenu()"
+     (mousedown)="startDrag($event)"
+     (mousemove)="drag($event)"
+     (mouseup)="endDrag()">
+  💬
+ <span class="notification-badge" *ngIf="unreadCount > 0">{{ unreadCount }}</span>
+</div>
+
+<!-- Menu des discussions -->
+<div class="chat-menu" *ngIf="isOpenMenu">
+  <h4>Discussions</h4>
+  <ul>
+    <li *ngFor="let conv of conversations" 
+        [style.borderLeft]="'4px solid ' + conv.color"
+        (click)="openConversation(conv)">
+      {{ conv.name }}
+      <span class="badge">{{ conv.members.length }} membres</span>
+    </li>
+  </ul>
+</div>
+
+<!-- Chat Window -->
+<app-chat-window 
+  *ngIf="selectedConversation"
+  [conversation]="selectedConversation"
+  [currentUser]="currentUser"
+  (closeWindow)="selectedConversation = null">
+</app-chat-window>
+

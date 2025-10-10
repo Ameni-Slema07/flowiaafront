@@ -1,0 +1,115 @@
+<div class="dashboard-container">
+  <!-- Sidebar -->
+  <app-sidebar-manager [class.closed]="!isSidebarOpen"></app-sidebar-manager>
+
+  <!-- Wrapper principal -->
+  <div class="main-wrapper" [class.sidebar-open]="isSidebarOpen" [class.sidebar-closed]="!isSidebarOpen">
+
+    <!-- Navbar -->
+    <app-navbar-manager (menuToggle)="toggleSidebar()" [title]="'Gestion des Tâches'"></app-navbar-manager>
+
+    <!-- Contenu principal -->
+    <main class="main-content" [class.full-width]="!isSidebarOpen">
+      <div class="tasks-container">
+        <h2>Liste des tâches</h2>
+
+        <!-- Filtres + bouton Ajouter tâche -->
+        <div class="filters-container">
+          <div class="filters">
+            <select [(ngModel)]="filterStatus">
+              <option value="">Tous les statuts</option>
+              <option value="TODO">À faire</option>
+              <option value="IN_PROGRESS">En cours</option>
+              <option value="DONE">Terminée</option>
+            </select>
+
+            <select [(ngModel)]="filterPriority">
+              <option value="">Toutes priorités</option>
+              <option value="Low">Basse</option>
+              <option value="Medium">Moyenne</option>
+              <option value="High">Haute</option>
+            </select>
+          </div>
+
+          <button class="add-task-btn" (click)="openAddTaskModal = true">➕ Ajouter une tâche</button>
+        </div>
+
+        <!-- Modale Ajouter Tâche -->
+        <app-ajouter-tache *ngIf="openAddTaskModal" (closeModalEvent)="openAddTaskModal = false">
+        </app-ajouter-tache>
+
+        <!-- Tableau des tâches -->
+        <div class="task-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Titre</th>
+                <th>Description</th>
+                <th>Statut</th>
+                <th>Assigné à</th>
+                <th>Date-Début</th>
+                <th>Date-Fin</th>
+                <th>Priorité</th>
+                <th>Commentaires</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let task of filteredTasks" (click)="openDetail(task)" class="task-row">
+                <td>{{ task.title }}</td>
+                <td>{{ task.description }}</td>
+                <td><span class="status-badge" [style.backgroundColor]="getStatusColor(task.status)">{{ task.status }}</span></td>
+                <td>{{ task.assignedUser }}</td>
+                <td>{{ task.dateDebut }}</td>
+                <td>{{ task.dateFin }}</td>
+                <td class="priority">{{ task.priority }}</td>
+                <td>{{ task.comment || '—' }}</td>
+                <td class="actions">
+                  <button class="icon-btn edit" (click)="editTask(task); $event.stopPropagation()"><mat-icon>edit</mat-icon></button>
+                  <button class="icon-btn delete" (click)="confirmDeleteTask(task.id); $event.stopPropagation()"><mat-icon>delete</mat-icon></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Modal confirmation suppression -->
+        <div class="modal" [class.show]="showTaskModal">
+          <div class="modal-content">
+            <h3>Confirmer la suppression</h3>
+            <p>Êtes-vous sûr de vouloir supprimer cette tâche ?</p>
+            <div class="modal-actions">
+              <button class="btn btn-secondary" (click)="closeTaskModal()">Annuler</button>
+              <button class="btn btn-danger" (click)="deleteConfirmedTask()">Supprimer</button>
+            </div>
+          </div>
+        </div>
+
+       <!-- Modal détail tâche -->
+<div class="modal" [class.show]="showDetailModal">
+  <div class="modal-content" *ngIf="selectedTask" (click)="$event.stopPropagation()">
+    <h3>Détail de la tâche</h3>
+    <p><strong>Titre :</strong> {{ selectedTask.title }}</p>
+    <p><strong>Description :</strong> {{ selectedTask.description }}</p>
+    <p><strong>Assigné à :</strong> {{ selectedTask.assignedUser }}</p>
+    <p><strong>Statut :</strong> {{ selectedTask.status }}</p>
+    <p><strong>Commentaire du membre :</strong> {{ selectedTask.comment || '—' }}</p>
+
+    <div class="form-group">
+      <label for="managerResponse">Réponse du manager :</label>
+      <textarea id="managerResponse" [(ngModel)]="selectedTask.managerResponse" rows="3"></textarea>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-secondary" (click)="closeDetail()">Fermer</button>
+      <button class="btn btn-primary" (click)="sendResponse()">Envoyer</button>
+    </div>
+  </div>
+</div>
+        </div>
+
+    
+    </main>
+
+  </div>
+</div>

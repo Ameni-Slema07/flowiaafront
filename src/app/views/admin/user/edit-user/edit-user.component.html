@@ -1,0 +1,96 @@
+
+<div class="dashboard-container">
+  <!-- Sidebar Manager -->
+  <app-sidebar [class.closed]="!isSidebarOpen"    >
+</app-sidebar>
+
+  <!-- Wrapper contenu -->
+  <div class="main-wrapper" [class.sidebar-open]="isSidebarOpen" [class.sidebar-closed]="!isSidebarOpen">
+
+    <!-- Navbar Manager -->
+    <app-navbar 
+      (menuToggle)="toggleSidebar()"     [isSidebarOpen]="isSidebarOpen"
+      [title]="'Dashboard Admin'">
+    </app-navbar>
+
+    <!-- Contenu principal -->
+    <main class="main-content"  [class.full-width]="!isSidebarOpen">
+      <router-outlet></router-outlet>
+
+    <!-- Header -->
+    <div class="header mb-4">
+      <div class="left-section">
+        <h3>Users</h3>
+        <span class="path">Dashboard / Users / Modifier</span>
+      </div>
+      <div class="right-section">
+        <span class="date-range">{{ today | date:'longDate' }}</span>
+        <i class="calendar-icon">📅</i>
+      </div>
+    </div>
+
+
+    <div class="content">
+      <form [formGroup]="editUserForm" (ngSubmit)="submitForm()">
+
+        <!-- Name -->
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" formControlName="name" placeholder="Enter full name">
+          <span class="error" *ngIf="editUserForm.get('name')?.touched && editUserForm.get('name')?.invalid">
+            Name is required and must be at least 3 characters.
+          </span>
+        </div>
+
+        <!-- Username -->
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" formControlName="username" placeholder="Enter username">
+          <span class="error" *ngIf="editUserForm.get('username')?.touched && editUserForm.get('username')?.invalid">
+            Username is required and must be at least 3 characters.
+          </span>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" formControlName="email" placeholder="Enter email">
+          <span class="error" *ngIf="editUserForm.get('email')?.touched && editUserForm.get('email')?.invalid">
+            Enter a valid email address.
+          </span>
+        </div>
+
+        <!-- Role -->
+        <div class="form-group">
+          <label>Role</label>
+          <select formControlName="role">
+             <option value="" disabled>Select role</option>
+            <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
+          </select>
+        </div>
+
+        <!-- Department -->
+        <div class="form-group">
+          <label>Department</label>
+          <select formControlName="department">
+            <option value="" disabled>Select department</option>
+            <option *ngFor="let d of departments" [value]="d">{{ d }}</option>
+          </select>
+        </div>
+
+        <!-- Status -->
+        <div class="form-group">
+          <label>Status</label>
+          <select formControlName="status">
+             <option value="" disabled>Select status</option>
+            <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+          </select>
+        </div>
+
+        <!-- Submit -->
+        <button class="submit-btn" type="submit">
+          <span class="material-icons">edit</span> Save Changes
+        </button>
+      </form>
+    </div>
+

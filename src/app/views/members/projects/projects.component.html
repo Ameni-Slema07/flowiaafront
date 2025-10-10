@@ -1,0 +1,31 @@
+<div class="dashboard-member">
+  <app-navbar-member [memberName]="memberName" (toggleSidebarEvent)="toggleSidebar()"></app-navbar-member>
+
+  <div class="content-wrapper" [class.sidebar-closed]="!isSidebarOpen">
+    <app-sidebar-member [isOpen]="isSidebarOpen"></app-sidebar-member>
+
+    <div class="projects-container">
+      <div class="projects-controls">
+        <input type="text" placeholder="Rechercher un projet..." [(ngModel)]="searchQuery" />
+        <select [(ngModel)]="selectedStatus">
+          <option value="">Tous les statuts</option>
+          <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
+        </select>
+      </div>
+
+      <div class="projects-list">
+        <div class="project-card" *ngFor="let project of filteredProjects()">
+          <div class="project-header">
+            <h3>{{ project.name }}</h3>
+            <span class="project-status" [ngClass]="getCssClass(project.status)">{{ project.status }}</span>
+          </div>
+          <p class="project-description">{{ project.description }}</p>
+          <div class="project-footer">
+            <span class="due-date">Date limite: {{ project.dueDate }}</span>
+            <span class="progress">Progression: {{ project.progress }}%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

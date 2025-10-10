@@ -1,0 +1,103 @@
+<!-- sidebarmanager.component.html -->
+<aside class="sidebar">
+  <div class="logo-container">
+    <img src="assets/img/logo.flowia-.png" alt="Logo Flowia" class="logo">
+    <h2>Flowia</h2>
+  </div>
+
+  <ul class="sidebar-menu">
+
+<li>
+  <a routerLink="/dashboard-manager" routerLinkActive="active">
+    <span class="material-icons">dashboard</span>
+    Dashboard
+  </a>
+</li>
+
+
+
+
+    <li>
+      <a (click)="toggleProjectSubMenu()">
+        <mat-icon>folder</mat-icon>
+        Projets
+        <span class="arrow" [class.open]="isProjectSubMenuOpen">▼</span>
+      </a>
+      <ul class="sub-menu" [class.show]="isProjectSubMenuOpen">
+        <li><a routerLink="/projetList"><mat-icon>list</mat-icon> Liste projets</a></li>
+        <li><a routerLink="/ajouterprojet"><mat-icon>add</mat-icon> Ajouter Projet</a></li>
+        <li (click)="openProjetAttention()"><mat-icon>warning</mat-icon> Projets à attention</li>
+      </ul>
+    </li>
+
+    <li>
+      <a (click)="toggleTachesSubMenu()">
+        <mat-icon>task</mat-icon>
+        Tâches
+        <span class="arrow" [class.open]="isTachesSubMenuOpen">▼</span>
+      </a>
+      <ul class="sub-menu" [class.show]="isTachesSubMenuOpen">
+        <li><a routerLink="/assigner/tache"><mat-icon>assignment</mat-icon> Assigner tâche</a></li>
+        <li><a routerLink="/liste/tache"><mat-icon>fact_check</mat-icon> Liste des tâches</a></li>
+        <li><a routerLink="/tasks/manage"><mat-icon>edit</mat-icon> Modifier / Supprimer tâche</a></li>
+      </ul>
+    </li>
+
+    <li>
+      <a (click)="toggleMemberSubMenu()">
+        <mat-icon>group</mat-icon>
+        Équipe
+        <span class="arrow" [class.open]="isMemberSubMenuOpen">▼</span>
+      </a>
+      <ul class="sub-menu" [class.show]="isMemberSubMenuOpen">
+        <li><a routerLink="/list/member"><mat-icon>people</mat-icon> Liste members</a></li>
+      </ul>
+    </li>
+
+    <li>
+      <a (click)="toggleRapportSubMenu()">
+        <mat-icon>bar_chart</mat-icon>
+        Rapports
+        <span class="arrow" [class.open]="isRapportSubMenuOpen">▼</span>
+      </a>
+      <ul class="sub-menu" [class.show]="isRapportSubMenuOpen">
+        <li><a routerLink="/Rapport/projet"><mat-icon>insert_chart</mat-icon> Rapport par projet</a></li>
+        <li><a routerLink="/rapport/member"><mat-icon>person</mat-icon> Rapport par membre</a></li>
+        <li><a routerLink="/tache/critique"><mat-icon>priority_high</mat-icon> Tâches critiques / en retard</a></li>
+      </ul>
+    </li>
+        <li>
+  <a routerLink="/chat" class="sidebar-link">
+    💬 Discussions
+  </a>
+</li> 
+
+
+ <li>
+  <a routerLink="/objectives" class="sidebar-link">
+    🎯 Objectifs 
+  </a>
+</li> 
+
+    <li><a routerLink="/mailbox"><mat-icon>mail</mat-icon> Mailbox & Calendrier</a></li>
+<!-- Settings -->
+
+    <li>
+      <a (click)="toggleSettingsSubMenu()">
+        <mat-icon>settings</mat-icon>
+        Setting
+        <span class="arrow" [class.open]="isSettingsSubMenuOpen">▼</span>
+      </a>
+      <ul class="sub-menu" [class.show]="isSettingsSubMenuOpen">
+
+        <li><a routerLink="/setting"><span class="material-icons">manage_accounts</span> Paramètres du compte</a></li>
+        <li><a routerLink="/setting/s"><span class="material-icons">security</span> Sécurité</a></li>
+      </ul>
+    </li>    <li><a routerLink="/logout"><mat-icon>logout</mat-icon> Logout</a></li>
+
+  </ul>
+</aside>
+  <!-- Bulle de discussion uniquement pour manager -->
+   <div>
+<app-chat-menu></app-chat-menu>
+</div>

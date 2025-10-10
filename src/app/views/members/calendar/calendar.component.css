@@ -1,0 +1,163 @@
+
+.dashboard-member {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f5f7fa;
+  color: #333;
+}
+
+/* ===== Conteneur global ===== */
+.dashboard-member {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f6fa; /* fond doux */
+}
+
+/* ===== Navbar ===== */
+app-navbar-member {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  font-weight: 600;
+}
+
+/* ===== Content Wrapper ===== */
+.content-wrapper {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  margin-top: 60px;
+  transition: grid-template-columns 0.3s;
+  height: calc(100vh - 60px);
+}
+
+.content-wrapper.sidebar-closed {
+  grid-template-columns: 60px 1fr;
+}
+
+/* ===== Sidebar ===== */
+.sidebar-member {
+  background-color: #ffffff;
+  border-right: 1px solid #e0e0e0;
+  overflow-y: auto;
+  transition: all 0.3s;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+}
+
+/* ===== Main Dashboard ===== */
+.main-dashboard {
+  padding: 25px;
+  overflow-y: auto;
+}
+
+
+
+.calendar-dashboard {
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* ===== Filtres ===== */
+.calendar-filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.calendar-filters button {
+  background-color: #8e44ad; /* violet principal */
+  color: #fff;
+  font-weight: 600;
+  transition: background 0.3s, transform 0.2s;
+  border-radius: 8px;
+}
+
+.calendar-filters button:hover {
+  background-color: #732d91; /* violet foncé au hover */
+  transform: translateY(-2px);
+}
+
+/* ===== FullCalendar ===== */
+.full-calendar {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  padding: 10px;
+}
+
+/* Header FullCalendar */
+.fc-toolbar {
+  margin-bottom: 15px;
+}
+
+.fc-toolbar-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #8e44ad;
+}
+
+/* Boutons de navigation */
+.fc-button {
+  background-color: #5dade2; /* bleu doux pour contraste */
+  color: #fff;
+  font-weight: 600;
+  border-radius: 6px;
+  border: none;
+  transition: background 0.3s;
+}
+
+.fc-button:hover {
+  background-color: #3498db;
+}
+
+/* Jours et events */
+.fc-daygrid-event {
+  border-radius: 6px;
+  font-weight: 500;
+  color: #fff;
+  padding: 4px 6px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.fc-daygrid-event:hover {
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* Events selon type */
+.fc-event-personnel {
+  background-color: #8e44ad !important; /* violet */
+}
+
+.fc-event-equipe {
+  background-color: #5dade2 !important; /* bleu */
+}
+
+.fc-event-projet {
+  background-color: #82e0aa !important; /* vert */
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .calendar-dashboard {
+    padding: 10px;
+  }
+  .fc-toolbar-title {
+    font-size: 1.2rem;
+  }
+}

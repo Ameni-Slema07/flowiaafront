@@ -1,0 +1,60 @@
+<div class="dashboard-container">
+
+  <!-- Notification -->
+  <div *ngIf="notificationMessage" class="notification">
+    {{ notificationMessage }}
+  </div>
+
+  <!-- Sidebar -->
+  <app-sidebar-member [class.closed]="!isSidebarOpen"></app-sidebar-member>
+
+  <!-- Wrapper principal -->
+  <div class="main-wrapper" [class.sidebar-open]="isSidebarOpen" [class.sidebar-closed]="!isSidebarOpen">
+
+    <!-- Navbar -->
+    <app-navbar-member 
+      (menuToggle)="toggleSidebar()" 
+      [title]="'Mes Objectifs'">
+    </app-navbar-member>
+
+    <!-- Conteneur Objectifs -->
+    <div class="objective-container">
+      <div class="objective-header">
+        <h2>Objectifs par Tâches 🎯</h2>
+      </div>
+
+      <!-- Liste objectifs -->
+      <div class="objective-cards">
+        <div *ngFor="let obj of objectives" class="objective-card" (click)="openDetailModal(obj)">
+          <h3>{{ obj.title }}</h3>
+          <p>{{ obj.description }}</p>
+
+          <div class="progress-bar">
+            <div class="progress" [style.width.%]="obj.progress"></div>
+          </div>
+          <p>Progression : {{ obj.progress }}%</p>
+        </div>
+      </div>
+
+      <!-- Modal détail objectif -->
+      <div class="modal" *ngIf="selectedObjective">
+        <div class="modal-content">
+          <span class="close" (click)="closeDetailModal()">&times;</span>
+
+          <h3>{{ selectedObjective.title }}</h3>
+          <p>{{ selectedObjective.description }}</p>
+          <p>Progression globale : {{ selectedObjective.progress }}%</p>
+
+          <!-- Tâches -->
+          <h4>Tâches :</h4>
+          <ul>
+            <li *ngFor="let t of selectedObjective?.tasks">
+              <input type="checkbox" [(ngModel)]="t.completed" (change)="toggleTaskCompletion(t)" />
+              {{ t?.title }}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

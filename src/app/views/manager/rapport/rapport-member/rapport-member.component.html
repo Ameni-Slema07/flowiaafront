@@ -1,0 +1,97 @@
+<div class="dashboard-container">
+  <!-- Sidebar -->
+  <app-sidebar-manager [class.closed]="!isSidebarOpen"></app-sidebar-manager>
+
+  <!-- Wrapper principal (Navbar + contenu) -->
+  <div class="main-wrapper" [class.sidebar-open]="isSidebarOpen" [class.sidebar-closed]="!isSidebarOpen">
+    
+    <!-- Navbar -->
+    <app-navbar-manager 
+      (menuToggle)="toggleSidebar()" 
+      [title]="'Gestion des Projets'">
+    </app-navbar-manager>
+
+    <!-- Contenu principal -->
+    <main class="main-content" [class.full-width]="!isSidebarOpen">
+      <div class="projects-container tasks-container">
+        <h2>📊 Rapport par membre</h2>
+
+
+        
+  <!-- Bouton Télécharger PDF -->
+  <div class="pdf-button-container">
+          <button class="btn-refresh" (click)="downloadPDF()">📥 Télécharger PDF</button>
+  </div>
+
+
+  <!-- Section Tâches + Performance côte à côte -->
+  <div class="flex-row">
+    <!-- Tableau des tâches -->
+    <div class="table-wrapper">
+      <table class="member-table">
+        <thead>
+          <tr>
+            <th>Membre</th><th>Rôle</th><th>Email</th>
+            <th>Total Tâches</th><th>Terminées</th><th>En Cours</th><th>En Retard</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let member of members">
+            <td>{{ member.name }}</td>
+            <td>{{ member.role }}</td>
+            <td>{{ member.email }}</td>
+            <td>{{ member.tasksTotal }}</td>
+            <td>{{ member.tasksDone }}</td>
+            <td>{{ member.tasksInProgress }}</td>
+            <td>{{ member.tasksLate }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Graphique timeline -->
+    <div class="chart-wrapper">
+      <canvas baseChart [data]="timelineData" [type]="'line'" [options]="timelineOptions"></canvas>
+    </div>
+  </div>
+
+  <!-- Heatmap -->
+  <h3>🔥 Heatmap des jours actifs</h3>
+  <table class="heatmap-table">
+    <thead>
+      <tr>
+        <th>Jour</th>
+        <th *ngFor="let member of members">{{ member.name }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let row of heatmapData">
+        <td>{{ row.day }}</td>
+        <td *ngFor="let member of members" [ngStyle]="{'background-color': getHeatColor(row[member.name])}">
+          {{ row[member.name] }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Contributions -->
+  <h3>📝 Contributions au projet</h3>
+  <table class="contributions-table">
+    <thead>
+      <tr>
+        <th>Membre</th>
+        <th>Projets</th>
+        <th>Commentaires</th>
+        <th>Tâches critiques réalisées</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let member of members">
+        <td>{{ member.name }}</td>
+        <td>{{ member.projects.join(', ') }}</td>
+        <td>{{ member.comments }}</td>
+        <td>{{ member.criticalTasksDone }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

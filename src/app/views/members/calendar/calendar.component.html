@@ -1,0 +1,22 @@
+<div class="dashboard-member">
+  <app-navbar-member [memberName]="memberName" (toggleSidebarEvent)="toggleSidebar()"></app-navbar-member>
+
+  <div class="content-wrapper" [class.sidebar-closed]="!isSidebarOpen">
+    <app-sidebar-member [isOpen]="isSidebarOpen"></app-sidebar-member>
+
+
+
+<div class="calendar-dashboard">
+
+  <!-- Filtres -->
+  <div class="calendar-filters">
+    <button mat-button color="primary" (click)="changeFilter('all')">Tous</button>
+    <button mat-button color="primary" (click)="changeFilter('personnel')">Personnel</button>
+    <button mat-button color="primary" (click)="changeFilter('equipe')">Équipe</button>
+    <button mat-button color="primary" (click)="changeFilter('projet')">Projet</button>
+  </div>
+
+  <!-- Calendrier FullCalendar -->
+  <full-calendar [options]="calendarOptions"></full-calendar>
+
+</div>

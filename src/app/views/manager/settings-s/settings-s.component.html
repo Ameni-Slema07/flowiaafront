@@ -1,0 +1,68 @@
+<div class="dashboard-container">
+  <!-- Sidebar -->
+  <app-sidebar-manager [class.closed]="!isSidebarOpen"></app-sidebar-manager>
+
+  <!-- Wrapper principal -->
+  <div class="main-wrapper" [class.sidebar-open]="isSidebarOpen" [class.sidebar-closed]="!isSidebarOpen">
+
+    <!-- Navbar -->
+    <app-navbar-manager (menuToggle)="toggleSidebar()" [title]="'Rapport Projets'"></app-navbar-manager>
+
+    <!-- Contenu principal -->
+    <main class="main-content" [class.full-width]="!isSidebarOpen">
+      <div class="report-container">
+        <h2>📊 Rapport par projet</h2>
+
+    <!-- Contenu principal -->
+    <main class="main-content"  [class.full-width]="!isSidebarOpen">
+      <router-outlet></router-outlet>
+    
+    <!-- Header -->
+    <header class="page-header">
+      <div class="header-left">
+         <h2>Settings</h2>
+        <p class="breadcrumb">Dashboard / settings / account</p>
+      </div>
+      <div class="header-right">
+        <span class="date">{{ today | date:'longDate' }}</span>
+        <i class="calendar">📅</i>
+      </div>
+    </header>
+    <div class="account-settings-container">
+ 
+
+  
+  <!-- Sécurité / Mot de passe -->
+  <section class="section">
+    <h3>Sécurité / Mot de passe</h3>
+    <form (ngSubmit)="changePassword()">
+      <div class="form-group">
+        <label>Mot de passe actuel</label>
+        <input type="password" [(ngModel)]="password.current" name="currentPassword" placeholder="Mot de passe actuel" required>
+      </div>
+
+      <div class="form-group">
+        <label>Nouveau mot de passe</label>
+        <input type="password" [(ngModel)]="password.new" name="newPassword" placeholder="Nouveau mot de passe" required>
+      </div>
+
+      <div class="form-group">
+        <label>Confirmer le mot de passe</label>
+        <input type="password" [(ngModel)]="password.confirm" name="confirmPassword" placeholder="Confirmer le mot de passe" required>
+      </div>
+
+      <button type="submit" class="btn">Changer le mot de passe</button>
+    </form>
+
+    <!-- Sessions actives -->
+    <div class="sessions">
+      <h4>Sessions actives</h4>
+      <ul>
+        <li *ngFor="let session of sessions">
+          {{ session.device }} - Dernière activité: {{ session.lastActive }}
+          <button (click)="logoutSession(session)" class="btn-small">Déconnecter</button>
+        </li>
+      </ul>
+    </div>
+  </section>
+</div>

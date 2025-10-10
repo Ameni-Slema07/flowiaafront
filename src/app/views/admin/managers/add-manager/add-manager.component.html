@@ -1,0 +1,78 @@
+<div class="dashboard-container">
+  <!-- Sidebar -->
+  <app-sidebar [class.closed]="!isSidebarOpen"></app-sidebar>
+
+  <!-- Wrapper contenu -->
+  <div class="main-wrapper" [class.sidebar-open]="isSidebarOpen" [class.sidebar-closed]="!isSidebarOpen">
+
+    <!-- Navbar -->
+    <app-navbar 
+      (menuToggle)="toggleSidebar()"     
+      [isSidebarOpen]="isSidebarOpen"
+      [title]="'Dashboard Admin'">
+    </app-navbar>
+
+    <!-- Contenu principal -->
+    <main class="main-content" [class.full-width]="!isSidebarOpen">
+
+      <!-- Header -->
+      <div class="header mb-4 d-flex justify-content-between align-items-center">
+        <div class="left-section">
+          <h3>Ajouter un manager</h3>
+          <span class="path">Dashboard / Managers / Ajouter</span>
+        </div>
+        <div class="right-section">
+          <span class="date-range">{{ today | date:'longDate' }}</span>
+          <i class="calendar-icon">📅</i>
+        </div>
+      </div>
+
+      <!-- Formulaire -->
+      <form [formGroup]="managerForm" (ngSubmit)="submitManager()" class="card p-4 shadow-sm add-manager-card">
+
+        <!-- Nom -->
+        <div class="form-group mb-3">
+          <label>Nom complet</label>
+          <input type="text" formControlName="name" class="form-control" placeholder="Entrez le nom complet">
+          <small *ngIf="managerForm.get('name')?.invalid && managerForm.get('name')?.touched" class="text-danger">
+            Le nom est requis et doit contenir au moins 3 caractères.
+          </small>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group mb-3">
+          <label>Email</label>
+          <input type="email" formControlName="email" class="form-control" placeholder="Entrez l'email">
+          <small *ngIf="managerForm.get('email')?.invalid && managerForm.get('email')?.touched" class="text-danger">
+            Entrez un email valide.
+          </small>
+        </div>
+
+        <!-- Téléphone -->
+        <div class="form-group mb-3">
+          <label>Téléphone</label>
+          <input type="text" formControlName="phone" class="form-control" placeholder="Entrez le numéro de téléphone">
+          <small *ngIf="managerForm.get('phone')?.invalid && managerForm.get('phone')?.touched" class="text-danger">
+            Le téléphone est requis et doit contenir uniquement des chiffres.
+          </small>
+        </div>
+
+        <!-- Disponibilité -->
+        <div class="form-group mb-3">
+          <label>Disponibilité</label>
+          <select formControlName="available" class="form-control">
+            <option [value]="true">Disponible</option>
+            <option [value]="false">Indisponible</option>
+          </select>
+        </div>
+
+        <!-- Bouton Submit -->
+        <button type="submit" class="btn btn-primary mt-3" [disabled]="managerForm.invalid">
+          <span class="material-icons">person_add</span> Ajouter Manager
+        </button>
+
+      </form>
+
+    </main>
+  </div>
+</div>

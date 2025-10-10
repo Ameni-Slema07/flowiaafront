@@ -1,0 +1,11 @@
+<div class="member-gantt-container">
+  <h2>Diagramme de Gantt par tâche</h2>
+
+  <div class="filter-buttons">
+    <button (click)="setScale('day')" [class.active]="currentScale==='day'">Jour</button>
+    <button (click)="setScale('week')" [class.active]="currentScale==='week'">Semaine</button>
+    <button (click)="setScale('month')" [class.active]="currentScale==='month'">Mois</button>
+  </div>
+
+  <div id="gantt_here" class="gantt-container"></div>
+</div>

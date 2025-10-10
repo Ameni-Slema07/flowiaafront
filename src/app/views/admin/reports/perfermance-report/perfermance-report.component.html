@@ -1,0 +1,79 @@
+
+<div class="dashboard-container">
+  <!-- Sidebar Manager -->
+  <app-sidebar [class.closed]="!isSidebarOpen"    >
+</app-sidebar>
+
+  <!-- Wrapper contenu -->
+  <div class="main-wrapper" [class.sidebar-open]="isSidebarOpen" [class.sidebar-closed]="!isSidebarOpen">
+
+    <!-- Navbar Manager -->
+    <app-navbar 
+      (menuToggle)="toggleSidebar()"     [isSidebarOpen]="isSidebarOpen"
+      [title]="'Dashboard Admin'">
+    </app-navbar>
+
+    <!-- Contenu principal -->
+    <main class="main-content"  [class.full-width]="!isSidebarOpen">
+      <router-outlet></router-outlet>
+    
+    <!-- Header -->
+    <header class="page-header">
+      <div class="header-left">
+        <h2>📈 Rapports de performance</h2>
+        <p class="breadcrumb">Dashboard / Reports / performance</p>
+      </div>
+      <div class="header-right">
+        <span class="date">{{ today | date:'longDate' }}</span>
+        <i class="calendar">📅</i>
+      </div>
+    </header>
+
+    <!-- Section filtres -->
+    <section class="filters">
+      <p>Sélectionnez le type de rapport :</p>
+      <div class="filter-buttons">
+        <button (click)="selectedReport='progress'" [class.active]="selectedReport==='progress'">Avancement</button>
+        <button (click)="selectedReport='profit'" [class.active]="selectedReport==='profit'">Rentabilité</button>
+        <button (click)="selectedReport='workload'" [class.active]="selectedReport==='workload'">Charge de travail</button>
+        <button (click)="selectedReport='all'" [class.active]="selectedReport==='all'">Tous</button>
+      </div>
+    </section>
+
+    <!-- Section rapports -->
+    <section class="reports-grid">
+      <!-- Rapport d'avancement -->
+      <article *ngIf="selectedReport==='progress' || selectedReport==='all'" class="report-card">
+        <h4>📊 Rapport d'avancement</h4>
+        <canvas baseChart [data]="progressChartData" [type]="progressType" [options]="progressOptions"></canvas>
+        <ul>
+          <li *ngFor="let project of projects">
+            <strong>{{project.name}}</strong> - {{project.status}} - {{project.progress}}%
+          </li>
+        </ul>
+      </article>
+
+      <!-- Rapport de rentabilité -->
+      <article *ngIf="selectedReport==='profit' || selectedReport==='all'" class="report-card">
+        <h4>💰 Rapport de rentabilité</h4>
+        <canvas baseChart [data]="profitChartData" [type]="profitType" [options]="profitOptions"></canvas>
+        <ul>
+          <li *ngFor="let project of projects">
+            <strong>{{project.name}}</strong> - Budget: {{project.budget}}€ - Dépenses: {{project.actual}}€
+          </li>
+        </ul>
+      </article>
+
+      <!-- Rapport de charge de travail -->
+      <article *ngIf="selectedReport==='workload' || selectedReport==='all'" class="report-card">
+               workloadType" [options]="workloadOptions">
+        <ul>
+          <li *ngFor="let member of team">
+            <strong>{{member.name}}</strong> - Tâches: {{member.tasks}} - Charge: {{member.load}}%
+          </li>
+        </ul>
+      </article>
+    </section>
+
+  </main>
+</div>

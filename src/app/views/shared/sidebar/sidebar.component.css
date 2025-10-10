@@ -1,0 +1,191 @@
+/* ==================== Sidebar ==================== */
+.sidebar {
+  width: 240px;
+  background-color: #1f2937; /* fond sombre */
+  color: #f3f4f6;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  min-height: 100vh;
+  transition: all 0.3s ease;
+  position: fixed;
+  top: 0;
+  left: 0;
+  overflow-y: auto;
+  font-family: 'Roboto', sans-serif;
+  z-index: 100;
+}
+
+/* ================= Logo ================= */
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo-container img.logo {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%; /* logo arrondi pour un rendu pro */
+  background-color: #fff;
+  padding: 5px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.logo-container h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #f9fafb;
+  letter-spacing: 1px;
+}
+/* ==================== Menu ==================== */
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-menu li {
+  margin-bottom: 6px;
+  position: relative;
+}
+
+.sidebar-menu a {
+  text-decoration: none;
+  color: #f3f4f6;
+  display: flex;
+  align-items: center;         /* icône et texte alignés */
+  gap: 10px;                   /* espace homogène */
+  padding: 10px 15px;
+  border-radius: 8px;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.sidebar-menu a:hover {
+  background-color: #374151;
+  color: #3b82f6;
+}
+
+/* Icônes */
+.sidebar .material-icons {
+  font-size: 22px;
+  transition: color 0.3s;
+}
+
+.sidebar-menu a:hover .material-icons {
+  color: #3b82f6;
+}
+
+/* Flèche */
+.sidebar .arrow {
+  margin-left: auto; /* push à droite */
+  font-size: 20px;
+  transition: transform 0.3s ease;
+}
+
+.sidebar .arrow.open {
+  transform: rotate(180deg);
+}
+
+/* ==================== Sous-menus ==================== */
+.sub-menu {
+  list-style: none;
+  padding-left: 35px; /* alignement propre */
+  margin-top: 5px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.sub-menu.show {
+  max-height: 600px;
+}
+
+.sub-menu li a {
+  padding: 8px 10px;
+  font-size: 0.95rem;
+  color: #d1d5db;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.sub-menu li a:hover {
+  color: #3b82f6;
+  background-color: rgba(255,255,255,0.05);
+}
+
+/* ==================== Logout ==================== */
+.sidebar-menu li:last-child a {
+  color: #ef4444;
+  font-weight: 500;
+}
+
+.sidebar-menu li:last-child a:hover {
+  background-color: #7f1d1d;
+  color: #fff;
+}
+
+/* ==================== Scrollbar ==================== */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar::-webkit-scrollbar-track {
+  background: #1f2937;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background-color: #4b5563;
+  border-radius: 3px;
+}
+
+/* ==================== Responsive ==================== */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    padding: 10px;
+    position: relative;
+  }
+
+  .logo-container {
+    margin-bottom: 0;
+    border: none;
+    padding: 0 15px 0 0;
+  }
+
+  .sidebar-menu {
+    display: flex;
+    gap: 15px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .sidebar-menu li {
+    margin-bottom: 0;
+  }
+
+  /* Sous-menu responsive */
+  .sub-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #1f2937;
+    border-radius: 8px;
+    padding: 10px 0;
+    min-width: 200px;
+    max-height: none;
+    display: none;
+    z-index: 1000;
+  }
+
+  .sub-menu.show {
+    display: block;
+  }
+}

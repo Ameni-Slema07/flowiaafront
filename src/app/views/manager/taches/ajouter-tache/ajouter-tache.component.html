@@ -1,0 +1,48 @@
+<div class="modal show">
+  <div class="modal-content">
+    <h3>Ajouter une tâche</h3>
+    <form #taskForm="ngForm" (ngSubmit)="onSubmit(taskForm)">
+      <!-- Nom de la tâche -->
+      <div class="form-group">
+        <label for="name">Nom de la tâche</label>
+        <input type="text" id="name" name="name" [(ngModel)]="newTask.name" required />
+      </div>
+
+      <!-- Description -->
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" [(ngModel)]="newTask.description" rows="3" required></textarea>
+      </div>
+
+      <!-- Assigné à -->
+      <div class="form-group">
+        <label for="assignees">Assigné à</label>
+        <select id="assignees" name="assignees" [(ngModel)]="newTask.assignees" multiple required>
+          <option *ngFor="let member of members" [value]="member">{{ member }}</option>
+        </select>
+        <small>Maintenez Ctrl (ou Cmd) pour sélectionner plusieurs membres</small>
+      </div>
+
+      <!-- Échéance -->
+      <div class="form-group">
+        <label for="deadline">Échéance</label>
+        <input type="date" id="deadline" name="deadline" [(ngModel)]="newTask.deadline" required />
+      </div>
+
+      <!-- Projet -->
+      <div class="form-group">
+        <label for="project">Projet</label>
+        <select id="project" name="project" [(ngModel)]="newTask.projectId" required>
+          <option value="">Sélectionner un projet</option>
+          <option *ngFor="let project of projects" [value]="project.id">{{ project.name }}</option>
+        </select>
+      </div>
+
+      <!-- Actions -->
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" (click)="closeModal()">Annuler</button>
+        <button type="submit" class="btn btn-primary" [disabled]="taskForm.invalid">Ajouter</button>
+      </div>
+    </form>
+  </div>
+</div>

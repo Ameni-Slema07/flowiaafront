@@ -1,0 +1,139 @@
+
+<div class="dashboard-container">
+  <!-- Sidebar Manager -->
+  <app-sidebar [class.closed]="!isSidebarOpen"    >
+</app-sidebar>
+
+  <!-- Wrapper contenu -->
+  <div class="main-wrapper" [class.sidebar-open]="isSidebarOpen" [class.sidebar-closed]="!isSidebarOpen">
+
+    <!-- Navbar Manager -->
+    <app-navbar 
+      (menuToggle)="toggleSidebar()"     [isSidebarOpen]="isSidebarOpen"
+      [title]="'Dashboard Admin'">
+    </app-navbar>
+
+    <!-- Contenu principal -->
+    <main class="main-content"  [class.full-width]="!isSidebarOpen">
+      <router-outlet></router-outlet>
+  <div class="content-container">
+    <!-- En-tête -->
+    <div class="header mb-4">
+      <div class="left-section">
+        <h3>📊 Rapports des projets</h3>
+        <span class="path">Dashboard / Rapports / Projets</span>
+      </div>
+      <div class="right-section">
+        <span class="date-range">{{ today | date:'longDate' }}</span>
+      </div>
+    </div>
+
+    <!-- Tableau des projets -->
+    <table class="projects-table">
+      <thead>
+        <tr>
+          <th>Projet</th>
+          <th>Manager</th>
+          <th>Membres</th>
+          <th>Progrès</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let project of projects">
+          <td>{{ project.projectName }}</td>
+          <td>{{ project.manager }}</td>
+          <td>
+            <ul class="members-list">
+              <li *ngFor="let m of project.members">{{ m.name }} ({{ m.role }})</li>
+            </ul>
+          </td>
+          <td>
+            {{ getProgress(project) }}%
+            <div class="progress-bar">
+              <div class="progress-fill" [style.width.%]="getProgress(project)"></div>
+            </div>
+          </td>
+          <td>
+            <span [ngClass]="{
+              'status-en-cours': project.status === 'En cours',
+              'status-termine': project.status === 'Terminé',
+              'status-retard': project.status === 'Retard'
+            }">{{ project.status }}</span>
+          </td>
+          <td>
+            <button (click)="viewProject(project)">Détails</button>
+            <button (click)="exportReport('pdf')">PDF 📄</button>
+            <button (click)="exportReport('excel')">Excel 📊</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Modal détail projet -->
+    <div *ngIf="showDetail" class="modal">
+      <div class="modal-content">
+        <span class="close" (click)="closeDetail()">&times;</span>
+        <h3>{{ selectedProject?.projectName }} - {{ selectedProject?.manager }}</h3>
+        <p>Status: {{ selectedProject?.status }}</p>
+
+        <!-- Membres -->
+        <h4>Membres du projet</h4>
+        <table class="members-table">
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Rôle</th>
+              <th>Tâches assignées</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let m of selectedProject?.members">
+              <td>{{ m.name }}</td>
+              <td>{{ m.role }}</td>
+              <td>{{ m.tasks.length }}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Tâches -->
+        <h4>Tâches</h4>
+        <table class="tasks-table">
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Assigné à</th>
+              <th>Priorité</th>
+              <th>Statut</th>
+              <th>Date limite</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container *ngFor="let m of selectedProject?.members">
+              <tr *ngFor="let t of m.tasks">
+                <td>{{ t.name }}</td>
+                <td>{{ t.assignedTo }}</td>
+                <td>{{ t.priority }}</td>
+                <td>{{ t.status }}</td>
+                <td>{{ t.dueDate }}</td>
+              </tr>
+            </ng-container>
+          </tbody>
+        </table>
+
+        <!-- Graphiques -->
+        <h4>Visualisation analytique</h4>
+        <div class="chart-container">
+          <canvas #projectChart></canvas>
+        </div>
+
+        <!-- Boutons export -->
+        <div class="export-buttons">
+          <button (click)="exportReport('pdf')">Exporter PDF</button>
+          <button (click)="exportReport('excel')">Exporter Excel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+

@@ -1,0 +1,25 @@
+<div class="gantt-container">
+  <h2>Diagramme de Gantt par Projet</h2>
+
+  <!-- Filtres -->
+  <div class="filter-buttons">
+    <button (click)="filterData('week')" [class.active]="filterType==='week'">Semaine</button>
+    <button (click)="filterData('month')" [class.active]="filterType==='month'">Mois</button>
+    <button (click)="filterData('year')" [class.active]="filterType==='year'">Année</button>
+  </div>
+
+  <!-- Chart -->
+  <ngx-charts-line-chart
+    [view]="view"
+    [scheme]="scheme"
+    [results]="data"
+    [xAxis]="true"
+    [yAxis]="true"
+    [legend]="true"
+    [showXAxisLabel]="true"
+    [showYAxisLabel]="true"
+    [xAxisLabel]="'Temps'"
+    [yAxisLabel]="'Projets'"
+    [autoScale]="true">
+  </ngx-charts-line-chart>
+</div>

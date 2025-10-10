@@ -1,0 +1,64 @@
+
+<div class="dashboard-container">
+  <!-- Sidebar Manager -->
+  <app-sidebar [class.closed]="!isSidebarOpen"    >
+</app-sidebar>
+
+  <!-- Wrapper contenu -->
+  <div class="main-wrapper" [class.sidebar-open]="isSidebarOpen" [class.sidebar-closed]="!isSidebarOpen">
+
+    <!-- Navbar Manager -->
+    <app-navbar 
+      (menuToggle)="toggleSidebar()"     [isSidebarOpen]="isSidebarOpen"
+      [title]="'Dashboard Admin'">
+    </app-navbar>
+
+    <!-- Contenu principal -->
+    <main class="main-content"  [class.full-width]="!isSidebarOpen">
+      <router-outlet></router-outlet>
+
+    <!-- Header -->
+    <div class="header">
+      <div class="left-section">
+        <h3>Liste des managers</h3>
+        <span class="path">Dashboard / Managers</span>
+      </div>
+      <div class="right-section">
+        <span class="date-range">{{ today | date:'longDate' }}</span>
+        <i class="calendar-icon">📅</i>
+      </div>
+    </div>
+
+    <!-- Filtres -->
+    <div class="filters d-flex mb-4 gap-2">
+      <input type="text" placeholder="Recherche manager..." [(ngModel)]="searchText" class="form-control">
+      <select [(ngModel)]="selectedDisponibilite" class="form-control">
+        <option value="">Tous</option>
+        <option value="Disponible">Disponible</option>
+        <option value="Occupé">Occupé</option>
+        <option value="En congé">En congé</option>
+      </select>
+    </div>
+
+    <!-- Liste des managers -->
+    <div class="manager-cards d-flex flex-wrap gap-3">
+      <div class="manager-card card shadow-sm p-3" *ngFor="let manager of filteredManagers">
+        <div class="manager-header d-flex justify-content-between align-items-center mb-2">
+          <h5>{{ manager.nom }}</h5>
+          <span class="status badge" [ngClass]="{
+            'bg-success': manager.disponibilite === 'Disponible',
+            'bg-danger': manager.disponibilite === 'Occupé',
+            'bg-secondary': manager.disponibilite === 'En congé'
+          }">{{ manager.disponibilite }}</span>
+        </div>
+        <p class="manager-email">{{ manager.email }}</p>
+        <div class="manager-footer d-flex justify-content-between">
+          <span>📞 {{ manager.telephone }}</span>
+    <button class="btn btn-sm btn-info" (click)="editManager(manager.id!)">
+            ✏ Modifier
+          </button>
+        </div>
+      </div>
+    </div>
+
+

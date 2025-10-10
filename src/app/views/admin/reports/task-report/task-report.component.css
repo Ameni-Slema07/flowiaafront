@@ -1,0 +1,245 @@
+/* === Layout général === */
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f6fa;
+}
+
+/* === Sidebar === */
+app-sidebar {
+  width: 60px; /* largeur quand fermée */
+  transition: width 0.3s;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 1000;
+  overflow: hidden;
+  background-color: #1f2937;
+  color: #f3f4f6;
+}
+
+app-sidebar.closed {
+  width: 60px;
+}
+
+app-sidebar:not(.closed) {
+  width: 250px;
+}
+
+/* === Wrapper principal (navbar + contenu) === */
+.main-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  transition: margin-left 0.3s ease;
+  margin-left: 60px;
+}
+
+.main-wrapper.sidebar-open {
+  margin-left: 250px;
+}
+
+.main-wrapper.sidebar-closed {
+  margin-left: 60px;
+}
+
+/* === Navbar === */
+app-navbar {
+  position: fixed;
+  top: 10px;
+  height: 60px;
+  background: #ffffff;
+  border-bottom: 1px solid #dee1e7;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  z-index: 1001;
+  transition: left 0.3s ease, width 0.3s ease;
+  left: calc(60px + 3mm);
+  width: calc(100% - 60px - 3mm);
+}
+
+.main-wrapper.sidebar-open app-navbar {
+  left: calc(250px + 3mm);
+  width: calc(100% - 250px - 3mm);
+}
+
+app-navbar .menu-toggle {
+  font-size: 22px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #333;
+}
+
+app-navbar .page-title {
+  flex: 1;
+  text-align: center;
+  font-weight: 600;
+  font-size: 18px;
+  color: #333;
+}
+
+app-navbar .icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 18px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: #555;
+  position: relative;
+}
+
+/* === Contenu principal === */
+.main-content {
+  flex: 1;
+  margin-top: 60px;
+  padding: 20px;
+  overflow-y: auto;
+  transition: margin-left 0.3s ease;
+}
+
+.main-content.full-width {
+  margin-left: 0;
+}
+
+/* === Header === */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.header .left-section h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 0;
+  color: #111827;
+}
+
+.header .path {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.header .right-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.header .calendar-icon {
+  font-size: 1.2rem;
+}
+
+/* === Section Rapports === */
+.task-dashboard {
+  background: #fff;
+  padding: 1.8rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+}
+
+/* Sélecteur */
+.filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.filter label {
+  font-weight: 600;
+  color: #374151;
+}
+
+.filter select {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  font-size: 0.95rem;
+}
+
+/* Rapport section */
+.report-section {
+  margin-bottom: 2.5rem;
+}
+
+.report-section h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #1f2937;
+}
+
+/* === Tableau des tâches === */
+.task-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.task-table th {
+  background: #1e3a8a;
+  color: #fff;
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.task-table td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.task-table tr:hover {
+  background: #f3f4f6;
+}
+
+/* Statuts */
+.status {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+
+
+/* Priorités */
+.priority {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.priority.haute { background: #dc2626; color: #fff; }
+.priority.moyenne { background: #f97316; color: #fff; }
+.priority.basse { background: #6b7280; color: #fff; }
+
+/* Graphique */
+canvas {
+  max-width: 100%;
+  height: 320px !important;
+  margin-top: 1.2rem;
+}

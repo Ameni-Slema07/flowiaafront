@@ -1,0 +1,63 @@
+<div class="dashboard-container">
+  <!-- Sidebar -->
+  <app-sidebar-manager [class.closed]="!isSidebarOpen"></app-sidebar-manager>
+
+  <!-- Wrapper principal -->
+  <div class="main-wrapper" [class.sidebar-open]="isSidebarOpen" [class.sidebar-closed]="!isSidebarOpen">
+
+    <!-- Navbar -->
+    <app-navbar-manager (menuToggle)="toggleSidebar()" [title]="'Rapport Projets'"></app-navbar-manager>
+
+    <!-- Contenu principal -->
+    <main class="main-content" [class.full-width]="!isSidebarOpen">
+      <div class="report-container">
+        <h2>📊 Rapport par projet</h2>
+
+    <!-- Contenu principal -->
+    <main class="main-content"  [class.full-width]="!isSidebarOpen">
+      <router-outlet></router-outlet>
+    
+    <!-- Header -->
+    <header class="page-header">
+      <div class="header-left">
+         <h2>Settings</h2>
+        <p class="breadcrumb">Dashboard / settings / account</p>
+      </div>
+      <div class="header-right">
+        <span class="date">{{ today | date:'longDate' }}</span>
+        <i class="calendar">📅</i>
+      </div>
+    </header>
+    <div class="account-settings-container">
+
+  <!-- Informations personnelles -->
+  <section class="section">
+    <h3>Informations personnelles</h3>
+    <form (ngSubmit)="updateProfile()">
+      <div class="form-group">
+        <label>Nom et prénom</label>
+        <input type="text" [(ngModel)]="user.fullName" name="fullName" placeholder="Votre nom complet" required>
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" [(ngModel)]="user.email" name="email" placeholder="Votre email" required>
+      </div>
+
+      <div class="form-group">
+        <label>Téléphone</label>
+        <input type="text" [(ngModel)]="user.phone" name="phone" placeholder="Votre numéro">
+      </div>
+
+      <div class="form-group">
+        <label>Photo de profil</label>
+        <input type="file" (change)="onAvatarChange($event)">
+        <img *ngIf="user.avatar" [src]="user.avatar" alt="Avatar" class="avatar-preview">
+      </div>
+
+      <button type="submit" class="btn">Enregistrer</button>
+    </form>
+  </section>
+
+  
+</div>

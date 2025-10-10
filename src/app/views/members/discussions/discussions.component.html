@@ -1,0 +1,46 @@
+<div class="dashboard-member">
+  <app-navbar-member [memberName]="memberName" (toggleSidebarEvent)="toggleSidebar()"></app-navbar-member>
+
+  <div class="content-wrapper" [class.sidebar-closed]="!isSidebarOpen">
+    <app-sidebar-member [isOpen]="isSidebarOpen"></app-sidebar-member>
+
+
+
+<div class="chat-container">
+  <!-- Menu Catégories -->
+  <div class="chat-categories">
+    <button *ngFor="let cat of categories" 
+            [class.active]="selectedCategory===cat" 
+            (click)="selectCategory(cat)">
+      {{cat}}
+    </button>
+  </div>
+
+  <div class="chat-main">
+    <!-- Liste des conversations -->
+    <div class="conversations">
+      <ul>
+        <li *ngFor="let convo of filteredConversations" 
+            (click)="selectConversation(convo)"
+            [class.active]="currentChat===convo">
+          {{convo.name}}
+        </li>
+      </ul>
+    </div>
+
+    <!-- Fenêtre de chat -->
+    <div class="chat-window">
+      <h3>{{currentChat.name}}</h3>
+      <div class="messages">
+        <div *ngFor="let msg of currentChat.messages" [class.me]="msg.sender==='me'" class="message">
+          <span>{{msg.text}}</span>
+          <small>{{msg.timestamp | date:'HH:mm'}}</small>
+        </div>
+      </div>
+      <div class="input-section">
+        <input type="text" placeholder="Écrire un message..." [(ngModel)]="newMessage" (keyup.enter)="sendMessage()">
+        <button mat-raised-button color="primary" (click)="sendMessage()">Envoyer</button>
+      </div>
+    </div>
+  </div>
+</div>

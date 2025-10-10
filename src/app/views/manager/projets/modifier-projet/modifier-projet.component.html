@@ -1,0 +1,46 @@
+<div class="modal show"   *ngIf="showModal">
+  <div class="modal-content">
+    <h3>Modifier le projet</h3>
+    <form #projectForm="ngForm" (ngSubmit)="onSubmit(projectForm)">
+      
+      <!-- Nom du projet -->
+      <div class="form-group">
+        <label for="name">Nom du projet</label>
+        <input type="text" id="name" name="name" [(ngModel)]="project.name" required />
+      </div>
+
+
+
+      <!-- Client -->
+      <div class="form-group">
+        <label for="client">Client</label>
+        <input type="text" id="client" name="client" [(ngModel)]="project.client" required />
+      </div>
+
+      <!-- Échéance -->
+      <div class="form-group">
+        <label for="deadline">Échéance</label>
+        <input type="date" id="deadline" name="deadline" [(ngModel)]="project.deadline" required />
+      </div>
+
+
+            <!-- Statut -->
+      <div class="form-group">
+        <label for="status">Statut</label>
+        <select id="status" name="status" [(ngModel)]="project.status" required>
+          <option value="" disabled>-- Sélectionner un statut --</option>
+          <option value="En cours">En cours</option>
+          <option value="Terminé">Terminé</option>
+          <option value="En attente">En attente</option>
+          <option value="Annulé">Annulé</option>
+        </select>
+      </div>
+
+      <!-- Actions -->
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" (click)="closeModal()">Annuler</button>
+        <button type="submit" class="btn btn-primary" [disabled]="projectForm.invalid">Enregistrer</button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,342 @@
+.dashboard-member {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f5f7fa;
+  color: #333;
+}
+
+/* ===== Conteneur global ===== */
+.dashboard-member {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f6fa; /* fond doux */
+}
+
+/* ===== Navbar ===== */
+app-navbar-member {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  font-weight: 600;
+}
+
+/* ===== Content Wrapper ===== */
+.content-wrapper {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  margin-top: 60px;
+  transition: grid-template-columns 0.3s;
+  height: calc(100vh - 60px);
+}
+
+.content-wrapper.sidebar-closed {
+  grid-template-columns: 60px 1fr;
+}
+
+/* ===== Sidebar ===== */
+.sidebar-member {
+  background-color: #ffffff;
+  border-right: 1px solid #e0e0e0;
+  overflow-y: auto;
+  transition: all 0.3s;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+}
+
+/* ===== Main Dashboard ===== */
+.main-dashboard {
+  padding: 25px;
+  overflow-y: auto;
+}
+.tasks-container {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* Barre de recherche et filtres */
+.tasks-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.tasks-controls input,
+.tasks-controls select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+
+.tasks-controls input:focus,
+.tasks-controls select:focus {
+  outline: none;
+  border-color: #8e44ad;
+}
+
+.tasks-controls button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 8px;
+  background-color: #8e44ad;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.tasks-controls button:hover {
+  background-color: #732d91;
+  transform: translateY(-2px);
+}
+
+/* Liste des tâches */
+.tasks-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 15px;
+}
+
+.task-card {
+  background-color: #fff;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.task-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-status {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+  text-transform: capitalize;
+}
+
+/* Statuts */
+.task-status.a-faire { background-color: #3498db; }
+.task-status.en-cours { background-color: #f39c12; }
+.task-status.termine { background-color: #2ecc71; }
+
+/* Priorités */
+.priority.haute { background-color: #e74c3c; color: white; padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+.priority.moyenne { background-color: #f39c12; color: white; padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+.priority.basse { background-color: #27ae60; color: white; padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+
+.task-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #555;
+}
+
+.assignee {
+  font-style: italic;
+}
+
+.due-date {
+  font-weight: 500;
+}
+
+/* Actions des tâches */
+.task-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.task-actions button {
+  border: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.task-actions button:hover {
+  transform: translateY(-1px);
+}
+
+.task-actions button:nth-child(1) { /* Edit */
+  background-color: #3498db;
+  color: white;
+}
+
+.task-actions button:nth-child(2) { /* Delete */
+  background-color: #e74c3c;
+  color: white;
+}
+
+/* Bouton nouvelle tâche */
+.new-task-btn {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 8px;
+  background-color: #8e44ad;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 15px;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.new-task-btn:hover {
+  background-color: #732d91;
+  transform: translateY(-2px);
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 15px;
+}
+
+.modal-content {
+  background-color: #fff;
+  padding: 25px 30px;
+  border-radius: 12px;
+  width: 400px;
+  max-width: 100%;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-content h3 {
+  margin: 0 0 12px 0;
+  text-align: center;
+  color: #333;
+}
+
+.modal-content input,
+.modal-content textarea,
+.modal-content select {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  width: 100%;
+  transition: border-color 0.3s;
+}
+
+.modal-content input:focus,
+.modal-content textarea:focus,
+.modal-content select:focus {
+  outline: none;
+  border-color: #8e44ad;
+}
+
+.modal-content textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.modal-actions button {
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.modal-actions button:hover {
+  transform: translateY(-1px);
+}
+
+.modal-actions .cancel {
+  background-color: #bdc3c7;
+  color: #2c3e50;
+}
+
+.modal-actions button:not(.cancel) {
+  background-color: #8e44ad;
+  color: white;
+}
+
+
+.task-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.action-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+  color: #555;
+}
+
+.action-icon:hover {
+  transform: scale(1.1);
+  background-color: rgba(0,0,0,0.05);
+}
+
+.action-icon.edit {
+  color: #3498db; /* bleu léger pour edit */
+}
+
+.action-icon.delete {
+  color: #e74c3c; /* rouge léger pour delete */
+}
+
+.action-icon i {
+  font-size: 14px;
+  pointer-events: none; /* pour que le clic passe sur le span */
+}

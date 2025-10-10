@@ -1,0 +1,60 @@
+<div class="dashboard-container">
+  <app-sidebar-manager [class.closed]="!isSidebarOpen"></app-sidebar-manager>
+
+  <div class="main-wrapper" [class.sidebar-open]="isSidebarOpen" [class.sidebar-closed]="!isSidebarOpen">
+    <app-navbar-manager (menuToggle)="toggleSidebar()" [title]="'Assigner une tâche'"></app-navbar-manager>
+
+    <main class="main-content" [class.full-width]="!isSidebarOpen">
+      <div class="assign-task-container">
+        <h2>📝 Assigner une tâche</h2>
+
+        <form (ngSubmit)="onSubmit()" #taskForm="ngForm" class="task-form">
+
+          <!-- Nom -->
+          <div class="form-group">
+            <label for="taskName">Nom de la tâche</label>
+            <input id="taskName" type="text" [(ngModel)]="task.title" name="taskName" required>
+          </div>
+
+          <!-- Description -->
+          <div class="form-group">
+            <label for="taskDesc">Description</label>
+            <textarea id="taskDesc" [(ngModel)]="task.description" name="taskDesc" required></textarea>
+          </div>
+
+          <!-- Membres -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Assigner à</mat-label>
+            <mat-select [(ngModel)]="task.assignedMembers" name="assignedMembers" multiple required>
+              <mat-option *ngFor="let member of membersList" [value]="member.id">
+                {{ member.name }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <!-- Deadline -->
+          <div class="form-group">
+            <label for="taskDeadline">Date limite</label>
+            <input id="taskDeadline" type="date" [(ngModel)]="task.dueDate" name="taskDeadline" required>
+          </div>
+
+          <!-- Priorité -->
+          <div class="form-group">
+            <label for="priority">Priorité</label>
+            <select id="priority" [(ngModel)]="task.priority" name="priority" required>
+              <option value="High">Haute</option>
+              <option value="Medium">Moyenne</option>
+              <option value="Low">Basse</option>
+            </select>
+          </div>
+
+          <!-- Actions -->
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" (click)="onCancel()">Annuler</button>
+            <button type="submit" class="btn-primary">Assigner</button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+
+  <div class="navbar-left">
+    <button class="menu-toggle" (click)="toggleSidebar()">☰</button>
+    <span class="page-title">{{ title }}</span>
+  </div>
+  <div class="navbar-right">
+    <button class="icon-btn">🔔</button>
+  <!-- Bouton profil -->
+  <div class="profile-menu-container">
+    <button class="icon-btn" (click)="toggleProfileMenu()">👤</button>
+
+    <!-- Carte du menu -->
+    <div class="profile-menu" *ngIf="isProfileMenuOpen">
+      <ul>
+       <!-- Lien vers la page Profil -->
+        <li>
+          <a routerLink="/profile" (click)="isProfileMenuOpen = false">👤 Profil</a>
+        </li>
+        <li>
+        <li><a routerLink="/setting"><span class="material-icons">manage_accounts</span> Paramètres du compte</a></li>
+      
+    <li><a routerLink="/logout"><mat-icon>logout</mat-icon> Logout</a></li>
+      </ul>
+    </div>
+  </div>
+</div>

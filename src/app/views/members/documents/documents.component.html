@@ -1,0 +1,63 @@
+<div class="dashboard-member">
+  <app-navbar-member [memberName]="memberName" (toggleSidebarEvent)="toggleSidebar()"></app-navbar-member>
+
+  <div class="content-wrapper" [class.sidebar-closed]="!isSidebarOpen">
+    <app-sidebar-member [isOpen]="isSidebarOpen"></app-sidebar-member>
+
+
+<div class="documents-container">
+  <h2>📂 Mes Documents</h2>
+
+  <!-- Bouton Upload -->
+  <div class="upload-section">
+    <label class="upload-btn">
+      ➕ Ajouter un document
+      <input type="file" hidden (change)="uploadDoc($event)">
+    </label>
+  </div>
+
+  <!-- Tableau -->
+  <table mat-table [dataSource]="documents" class="mat-elevation-z3 docs-table">
+
+    <!-- Nom -->
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef> Nom </th>
+      <td mat-cell *matCellDef="let doc">{{doc.name}}</td>
+    </ng-container>
+
+    <!-- Type -->
+    <ng-container matColumnDef="type">
+      <th mat-header-cell *matHeaderCellDef> Type </th>
+      <td mat-cell *matCellDef="let doc">{{doc.type}}</td>
+    </ng-container>
+
+    <!-- Date -->
+    <ng-container matColumnDef="uploadedAt">
+      <th mat-header-cell *matHeaderCellDef> Ajouté le </th>
+      <td mat-cell *matCellDef="let doc">{{doc.uploadedAt | date:'dd/MM/yyyy'}}</td>
+    </ng-container>
+
+    <!-- Taille -->
+    <ng-container matColumnDef="size">
+      <th mat-header-cell *matHeaderCellDef> Taille </th>
+      <td mat-cell *matCellDef="let doc">{{doc.size}}</td>
+    </ng-container>
+
+    <!-- Actions -->
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef> Actions </th>
+      <td mat-cell *matCellDef="let doc">
+<button mat-icon-button color="primary" (click)="downloadDoc(doc)">
+  <mat-icon>download</mat-icon>
+</button>
+
+        <button mat-icon-button color="warn" (click)="deleteDoc(doc)">
+          🗑
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</div>

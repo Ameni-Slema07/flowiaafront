@@ -1,0 +1,84 @@
+<div class="chat-window">
+  <!-- Header -->
+  <div class="chat-header">
+    <h3>{{ conversation?.name || 'Conversation' }}</h3>
+
+    <div class="chat-actions">
+      <button class="icon-btn" title="Appel vocal">
+        <i class="fas fa-phone"></i>
+      </button>
+      <button class="icon-btn" title="Appel vidéo">
+        <i class="fas fa-video"></i>
+      </button>
+      <button class="icon-btn close-btn" title="Fermer" (click)="closeChat()">✖</button>
+    </div>
+  </div>
+
+  <!-- Zone des messages -->
+  <div class="chat-messages">
+    <div *ngFor="let msg of messages" 
+         class="message-container" 
+         [class.own-message]="msg.senderId === currentUser.id">
+
+      <!-- Avatar cliquable -->
+      <img class="avatar" 
+           [src]="getAvatar(msg.senderId)" 
+           alt="Avatar" 
+           (click)="showProfile(msg.senderId)" />
+
+      <!-- Message -->
+      <div class="message" (click)="toggleActions(msg)">
+        <!-- Texte -->
+        <p *ngIf="msg.text">{{ msg.text }}</p>
+
+        <!-- Audio -->
+        <audio *ngIf="msg.audioUrl" [src]="msg.audioUrl" controls></audio>
+
+        <!-- Réactions -->
+        <div class="message-actions" *ngIf="msg.showActions">
+          <span class="reaction" (click)="addReaction(msg, '👍')">👍</span>
+          <span class="reaction" (click)="addReaction(msg, '❤️')">❤️</span>
+          <span class="reaction" (click)="addReaction(msg, '😂')">😂</span>
+          <span class="reaction" (click)="addReaction(msg, '⚡')">⚡</span>
+        </div>
+
+        <!-- Liste des réactions -->
+        <div class="reactions" *ngIf="msg.reactions.length">
+          <span *ngFor="let r of msg.reactions">{{ r }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profil membre -->
+  <div class="member-profile" *ngIf="selectedMember">
+    <h4>Profil de {{ selectedMember.name }}</h4>
+    <p>ID: {{ selectedMember.id }}</p>
+    <p>Email: {{ selectedMember.email }}</p>
+    <h5>Tâches assignées :</h5>
+    <ul>
+      <li *ngFor="let task of selectedMember.tasks">{{ task }}</li>
+    </ul>
+    <button (click)="selectedMember = null">Fermer</button>
+  </div>
+
+  <!-- Zone d'envoi -->
+  <div class="chat-input">
+    <button class="icon-btn" title="Message vocal" (click)="toggleVoiceRecording()">
+      <i class="fas fa-microphone"></i>
+    </button>
+
+    <button class="icon-btn" title="Envoyer une image">
+      <input type="file" accept="image/*" (change)="sendImage($event)" hidden #imageInput>
+      <i class="fas fa-image" (click)="imageInput.click()"></i>
+    </button>
+
+    <button class="icon-btn" title="Envoyer un fichier">
+      <input type="file" (change)="sendFile($event)" hidden #fileInput>
+      <i class="fas fa-paperclip" (click)="fileInput.click()"></i>
+    </button>
+
+    <input type="text" [(ngModel)]="newMessage" placeholder="Écrire un message..." />
+    <button (click)="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+  </div>
+</div>

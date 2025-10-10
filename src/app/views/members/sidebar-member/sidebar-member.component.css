@@ -1,0 +1,48 @@
+.sidebar-member {
+  width: 220px;
+  background-color: #f8f9fa;
+  height: 100vh;
+  overflow: auto;
+  transition: width 0.3s;
+}
+
+.sidebar-member.closed {
+  width: 60px;
+}
+
+.sidebar-member ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-member li {
+  margin: 10px 0;
+}
+
+.menu-link {
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  color: #333;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.menu-link:hover {
+  background-color: #e2e6ea;
+}
+
+.icon {
+  font-size: 1.2rem;
+  margin-right: 10px;
+}
+
+.sidebar-member.closed .icon {
+  margin: 0 auto;
+}
+
+.name {
+  font-weight: 500;
+}

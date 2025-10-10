@@ -1,0 +1,109 @@
+/* Overlay de la modale */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 20;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(191, 114, 246, 0.5); /* fond sombre semi-transparent */
+  display: none; /* cachée par défaut */
+  justify-content: center;
+  align-items: center;
+  z-index: 2000; /* au-dessus de tout */
+}
+
+/* Quand la modale est ouverte */
+.modal.show {
+  display: flex; /* affichée et centrée */
+}
+
+/* Contenu modale */
+.modal-content {
+  background-color: #fff3cd;
+  padding: 20px;
+  border-radius: 12px;
+  width: 80%;       /* réduire la largeur (tu peux mettre 50% par ex.) */
+  max-width: 500px; /* largeur maximale */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  position: relative;
+}
+
+
+/* Bouton fermer */
+.modal-content .close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 28px;
+  font-weight: bold;
+  color: #856404;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.modal-content .close:hover {
+  color: #ff6f00;
+}
+
+/* Titre de la modale */
+.attention-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #856404;
+  font-size: 22px;
+}
+
+/* Tableau des projets */
+.attention-container table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.attention-container th,
+.attention-container td {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid #ffeeba;
+}
+
+.attention-container th {
+  background-color: #fff8e1;
+  color: #856404;
+  font-weight: 600;
+}
+
+.attention-container tr:hover {
+  background-color: #fff3cdaa;
+}
+
+/* Message si pas de projet */
+.attention-container .no-projects {
+  text-align: center;
+  color: #856404;
+  font-style: italic;
+  padding: 10px 0;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .modal-content {
+    padding: 20px 15px;
+  }
+
+  .attention-container h2 {
+    font-size: 20px;
+  }
+
+  .attention-container th,
+  .attention-container td {
+    padding: 10px 6px;
+  }
+}

@@ -1,0 +1,100 @@
+
+<div class="dashboard-container">
+  <!-- Sidebar Manager -->
+  <app-sidebar [class.closed]="!isSidebarOpen"    >
+</app-sidebar>
+
+  <!-- Wrapper contenu -->
+  <div class="main-wrapper" [class.sidebar-open]="isSidebarOpen" [class.sidebar-closed]="!isSidebarOpen">
+
+    <!-- Navbar Manager -->
+    <app-navbar 
+      (menuToggle)="toggleSidebar()"     [isSidebarOpen]="isSidebarOpen"
+      [title]="'Dashboard Admin'">
+    </app-navbar>
+
+    <!-- Contenu principal -->
+    <main class="main-content"  [class.full-width]="!isSidebarOpen">
+      <router-outlet></router-outlet>
+
+    <!-- Header -->
+    <div class="header">
+      <div class="left-section">
+        <h3>Projets assignés aux managers</h3>
+        <span class="path">Dashboard / Managers / Projets assignés</span>
+      </div>
+      <div class="right-section">
+        <span class="date-range">{{ today | date:'longDate' }}</span>
+        <i class="calendar-icon">📌</i>
+      </div>
+    </div>
+
+    <!-- Filtres -->
+    <div class="filters d-flex mb-4 gap-2">
+      <input type="text" placeholder="Recherche projet ou manager..." [(ngModel)]="searchText" class="form-control">
+      <select [(ngModel)]="selectedStatus" class="form-control">
+        <option value="">Tous les statuts</option>
+        <option value="En cours">En cours</option>
+        <option value="Terminé">Terminé</option>
+        <option value="En attente">En attente</option>
+      </select>
+    </div>
+
+    <!-- Liste des projets assignés -->
+    <div class="assignment-cards d-flex flex-wrap gap-3">
+      <div class="assignment-card card shadow-sm p-3" *ngFor="let item of filteredAssignments">
+        
+        <!-- En-tête -->
+        <div class="assignment-header d-flex justify-content-between align-items-center mb-2">
+          <h5>{{ item.projet }}</h5>
+          <span class="status badge" [ngClass]="{
+            'bg-primary': item.status === 'En cours',
+            'bg-success': item.status === 'Terminé',
+            'bg-warning': item.status === 'En attente'
+          }">{{ item.status }}</span>
+        </div>
+
+        <!-- Manager -->
+        <p class="manager-name">👤 <strong>{{ item.manager }}</strong></p>
+
+        <!-- Progression -->
+        <div class="progress mb-2" style="height: 8px;">
+          <div class="progress-bar" [ngClass]="{
+            'bg-primary': item.status === 'En cours',
+            'bg-success': item.status === 'Terminé',
+            'bg-warning': item.status === 'En attente'
+          }" role="progressbar" [style.width.%]="item.progress">
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="assignment-footer d-flex justify-content-between align-items-center">
+          <span>📅 Deadline : {{ item.deadline | date }}</span>
+          <button class="btn btn-sm btn-info" (click)="viewDetails(item)">
+            🔎 Détails
+          </button>
+        </div>
+      </div>
+
+          <!-- Modal de détails -->
+    <div class="modal fade" id="projectModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-3">
+          <div class="modal-header">
+            <h5 class="modal-title">Détails du projet</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+          </div>
+          <div class="modal-body">
+            <p><b>Projet :</b> {{ selectedProject?.projet }}</p>
+            <p><b>Manager :</b> {{ selectedProject?.manager }}</p>
+            <p><b>Progression :</b> {{ selectedProject?.progress }}%</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+

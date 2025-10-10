@@ -1,0 +1,326 @@
+/* === Layout général === */
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f3f4f6;
+}
+
+/* === Sidebar === */
+app-sidebar-manager {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 60px;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 1000;
+  transition: width 0.3s ease;
+}
+
+app-sidebar-manager.closed { width: 60px; }
+app-sidebar-manager:not(.closed) { width: 250px; }
+
+/* === Wrapper principal (Navbar + contenu) === */
+.main-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: 60px;
+  height: 100vh;
+  overflow: hidden;
+  transition: margin-left 0.3s ease;
+}
+
+.main-wrapper.sidebar-open { margin-left: 250px; }
+
+/* === Navbar === */
+app-navbar-manager {
+  position: fixed;
+  top: 10px;
+  left: calc(60px + 3mm);
+  width: calc(100% - 60px - 3mm);
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-bottom: 1px solid #dee1e7;
+  border-radius: 15px;
+  padding: 0 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  z-index: 1001;
+  transition: left 0.3s ease, width 0.3s ease;
+}
+
+.main-wrapper.sidebar-open app-navbar-manager {
+  left: calc(250px + 3mm);
+  width: calc(100% - 250px - 3mm);
+}
+
+/* === Contenu principal === */
+.main-content {
+  flex: 1;
+  margin-top: 80px;
+  padding: 20px;
+  overflow-y: auto;
+  transition: margin-left 0.3s ease;
+}
+
+.main-content.full-width { margin-left: 23px; }
+
+.profile-container {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+  padding: 20px;
+  background: #f8fdfc;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* -------- Profile card -------- */
+.profile-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.profile-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+
+.profile-info {
+  flex: 1;
+  margin-left: 15px;
+}
+
+.profile-info h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.role {
+  font-size: 14px;
+  color: #777;
+}
+
+.settings-btn {
+  border: none;
+  background: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.profile-actions {
+  display: flex;
+  justify-content: space-around;
+  margin: 15px 0;
+}
+
+.profile-actions button {
+  border: none;
+  background: #f3f4f6;
+  border-radius: 50%;
+  padding: 10px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.time-slots {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+.meetings-btn {
+  background: #111;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.meetings-btn span {
+  background: #fff;
+  color: #111;
+  border-radius: 50%;
+  padding: 2px 6px;
+  margin-left: 5px;
+}
+
+/* -------- Right Content -------- */
+.profile-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.projects {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.project-cards {
+  display: flex;
+  gap: 15px;
+}
+
+.project-card {
+  flex: 1;
+  border-radius: 12px;
+  padding: 15px;
+  color: #333;
+  font-size: 14px;
+}
+
+.project-card h4 {
+  margin: 5px 0;
+}
+
+.project-card .progress {
+  background: #eee;
+  height: 6px;
+  border-radius: 4px;
+  margin: 10px 0;
+}
+
+.project-card .progress span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+}
+
+.project-card.yellow { background: #fff6d8; }
+.project-card.yellow .progress span { background: #f9c74f; }
+
+.project-card.blue { background: #e6f0ff; }
+.project-card.blue .progress span { background: #3a86ff; }
+
+.project-card.pink { background: #ffe4e9; }
+.project-card.pink .progress span { background: #f15bb5; }
+
+/* -------- Bottom Section -------- */
+.bottom-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.info-card, .calendar-card, .inbox-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.info-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.info-card li {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.status.online {
+  color: green;
+  font-size: 12px;
+  margin-left: 10px;
+}
+
+.calendar-card {
+  background: #fff;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.calendar-header button {
+  background: #4e73df;
+  border: none;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.calendar-header button:hover {
+  background: #375ac3;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.day-name {
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #555;
+}
+
+.day {
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.day:hover {
+  background: #e2e6f0;
+}
+
+.day.today {
+  background: #1cc88a;
+  color: white;
+  font-weight: bold;
+}
+
+.day.active {
+  background: #4e73df;
+  color: white;
+  font-weight: bold;
+}
+
+/* Inbox */
+.message {
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  background: #f9f9f9;
+}
+
+.message.dark {
+  background: #111;
+  color: #fff;
+}

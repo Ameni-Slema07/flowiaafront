@@ -1,0 +1,87 @@
+<div class="dashboard-member">
+  <app-navbar-member [memberName]="memberName" (toggleSidebarEvent)="toggleSidebar()"></app-navbar-member>
+
+  <div class="content-wrapper" [class.sidebar-closed]="!isSidebarOpen">
+    <app-sidebar-member [isOpen]="isSidebarOpen"></app-sidebar-member>
+
+    <div class="tasks-container">
+      <!-- Barre de recherche et filtres -->
+      <div class="tasks-controls">
+        <input type="text" placeholder="Rechercher une tâche..." [(ngModel)]="searchQuery">
+
+        <select [(ngModel)]="selectedStatus">
+          <option value="">Tous les statuts</option>
+          <option *ngFor="let status of statuses" [value]="status">{{status}}</option>
+        </select>
+
+        <select [(ngModel)]="selectedPriority">
+          <option value="">Toutes priorités</option>
+          <option *ngFor="let p of priorities" [value]="p">{{p}}</option>
+        </select>
+
+        <!-- Bouton pour ouvrir le modal -->
+        <button class="new-task-btn" (click)="openNewTaskModal()">+ Nouvelle tâche</button>
+      </div>
+
+      <!-- Liste des tâches -->
+      <div class="tasks-list">
+        <div class="task-card" *ngFor="let task of filteredTasks()">
+          <div class="task-header">
+            <h4>{{task.title}}</h4>
+            <span class="task-status" [ngClass]="getCssClass(task.status)">{{task.status}}</span>
+          </div>
+          <p>{{task.description}}</p>
+          <div class="task-footer">
+            <span class="assignee">{{task.assignee}}</span>
+            <span class="due-date">{{task.dueDate}}</span>
+            <span class="priority" [ngClass]="getCssClass(task.priority)">{{task.priority}}</span>
+          </div>
+         <div class="task-actions">
+  <!-- Icône modifier -->
+  <span class="action-icon edit" (click)="editTask(task)">
+    <i class="fa fa-pencil-alt"></i>
+  </span>
+
+  <!-- Icône supprimer -->
+  <span class="action-icon delete" (click)="deleteTask(task)">
+    <i class="fa fa-trash-alt"></i>
+  </span>
+</div>
+
+        </div>
+      </div>
+
+      <!-- Modal création / édition tâche -->
+      <div class="modal" *ngIf="showModal">
+        <div class="modal-content">
+          <h3>{{ isEditing ? 'Éditer Tâche' : 'Nouvelle Tâche' }}</h3>
+
+          <label>Titre</label>
+          <input type="text" [(ngModel)]="currentTask.title" placeholder="Titre de la tâche">
+
+          <label>Description</label>
+          <textarea [(ngModel)]="currentTask.description" placeholder="Description"></textarea>
+
+          <label>Date limite</label>
+          <input type="date" [(ngModel)]="currentTask.dueDate">
+
+          <label>Status</label>
+          <select [(ngModel)]="currentTask.status">
+            <option *ngFor="let s of statuses" [value]="s">{{s}}</option>
+          </select>
+
+          <label>Priorité</label>
+          <select [(ngModel)]="currentTask.priority">
+            <option *ngFor="let p of priorities" [value]="p">{{p}}</option>
+          </select>
+
+          <div class="modal-actions">
+            <button (click)="saveTask()">💾 Enregistrer</button>
+            <button class="cancel" (click)="closeModal()">❌ Annuler</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
