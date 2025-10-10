@@ -1,32 +1,23 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
-import { AuthService } from '../../AuthService';
-import { LoginRequest } from '../LoginRequest';
+import { Router, RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-login',
   standalone: true,
+  imports: [RouterModule],  // nécessaire pour routerLink
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css']
 })
 export class LoginComponent {
-
-  email = '';
-  password = '';
-  errorMessage = '';
-
-  constructor(private authService: AuthService, private router: Router) {}
+  
+  constructor(private router: Router) {}   // injection du Router
 
   login() {
-    const request: LoginRequest = { email: this.email, password: this.password };
+    // Exemple: authentification réussie
+    const user = { name: 'Ameni Slema', role: 'Admin' };
+    localStorage.setItem('userName', user.name);
+    localStorage.setItem('userRole', user.role);
 
-   this.authService.login(request).subscribe({
-  next: (res) => {
-    localStorage.setItem('access_token', res.access_token);  // token JWT
-    localStorage.setItem('role', res.role);                  // rôle ADMIN ou MEMBER
-    this.router.navigate(['/dashboard']);             // navigation vers le dashboard
-  },
-  error: () => this.errorMessage = 'Email ou mot de passe incorrect'
-});
+    this.router.navigate(['/dashboard']);
   }
 }
